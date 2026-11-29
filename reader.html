@@ -5,7 +5,6 @@
   <title>Reader - Retro Web 1.0 Layout</title>
   <link rel="stylesheet" href="style.css">
   <script src="layout.js" defer></script>
-  <script src="https://jsdelivr.net"></script>
 </head>
 <body>
   <div class="container">
@@ -29,8 +28,6 @@
   </div>
 
   <script>
-    const CDN_BASE = 'https://jsdelivr.net';
-
     const params = new URLSearchParams(window.location.search);
     const filePath = params.get('path');
     const docTitle = params.get('title') || 'Document';
@@ -40,6 +37,7 @@
     document.getElementById('doc-section').textContent = docSection;
     document.getElementById('doc-title').textContent = docTitle;
 
+    // Smart Back button returns to whichever index page the user came from
     const backLink = document.getElementById('back-link');
     if (filePath && filePath.startsWith('Archive/')) {
       backLink.href = 'archive.html';
@@ -51,28 +49,27 @@
 
     const bodyEl = document.getElementById('doc-body');
 
-    // Find the matching file inside window.SITE_MANIFEST
-    let foundFile = null;
-    if (window.SITE_MANIFEST && filePath) {
-      for (const root of Object.values(window.SITE_MANIFEST)) {
-        for (const files of Object.values(root)) {
-          const match = files.find(f => f.path === filePath);
-          if (match) {
-            foundFile = match;
-            break;
-          }
-        }
-      }
-    }
-
-    if (!foundFile) {
-      bodyEl.innerHTML = '<p>Document not found.</p>';
-    } else if (foundFile.type === 'pdf') {
-      // Embed PDF using Google Docs Viewer or direct CDN iframe
-      bodyEl.innerHTML = `<iframe src="${CDN_BASE + foundFile.path}" width="100%" height="650px" style="border: 1px solid #CCCCCC;"></iframe>`;
+    if (!filePath) {
+      bodyEl.innerHTML = '<p>No file specified.</p>';
+    } else if (filePath.toLowerCase().endsWith('.pdf')) {
+      // Embeds PDF directly from your same-domain GitHub Pages folder
+      bodyEl.innerHTML = `<iframe src="${filePath}" width="100%" height="650px" style="border: 1px solid #CCCCCC;"></iframe>`;
     } else {
-      bodyEl.innerHTML = foundFile.content;
+      // Fetches the HTML file directly from your repo folder
+      fetch(filePath)
+        .then(res => {
+          if (!res.ok) throw new Error('Document not found');
+          return res.text();
+        })
+        .then(html => {
+          bodyEl.innerHTML = html;
+        })
+        .catch(err => {
+          console.error(err);
+          bodyEl.innerHTML = '<p style="color:#8B0000;">Error loading document.</p>';
+        });
     }
   </script>
-</body>
+</bod
+  y>
 </html>
