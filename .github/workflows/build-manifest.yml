@@ -13,11 +13,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Generate index.js
+      - name: Generate index.js with real document titles
         run: |
           node -e '
             const fs = require("fs");
             const path = require("path");
+
+            function extractRealTitle(filePath, fallbackName) {
+              const raw = fs.readFileSync(filePath, "utf8");
+              // 1. Check for <title> tag first
+              const titleMatch = raw.match(/<title[^>]*>([^<]+)<\/title>/i);
+              if (titleMatch && titleMatch[1].trim()) return titleMatch[1].trim();
+              // 2. Otherwise check for first <h1>, <h2>, or <h3>
+              const headingMatch = raw.match(/<h[1-3][^>]*>([\s\S]*?)<\/h[1-3]>/i);
+              if (headingMatch) {
+                const clean = headingMatch[1].replace(/<[^>]+>/g, "").trim();
+                if (clean) return clean;
+              }
+              // 3. Fallback to cleaned filename if no heading exists
+              return fallbackName.replace(/\.[^/.]+$/, "").replace(/[-_]+/g, " ");
+            }
 
             function scanRoot(rootDir) {
               if (!fs.existsSync(rootDir)) return {};
@@ -28,10 +43,19 @@ jobs:
                 result[sub.name] = [];
                 for (const file of fs.readdirSync(subPath, { withFileTypes: true })) {
                   if (!file.isFile()) continue;
-                  if (file.name.endsWith(".html") || file.name.endsWith(".pdf")) {
+                  const fullPath = path.join(subPath, file.name);
+                  if (file.name.endsWith(".html")) {
                     result[sub.name].push({
                       name: file.name,
-                      type: file.name.endsWith(".pdf") ? "pdf" : "html",
+                      title: extractRealTitle(fullPath, file.name),
+                      type: "html",
+                      path: `${rootDir}/${sub.name}/${file.name}`
+                    });
+                  } else if (file.name.endsWith(".pdf")) {
+                    result[sub.name].push({
+                      name: file.name,
+                      title: file.name.replace(/\.pdf$/i, "").replace(/[-_]+/g, " "),
+                      type: "pdf",
                       path: `${rootDir}/${sub.name}/${file.name}`
                     });
                   }
@@ -55,5 +79,4 @@ jobs:
           if ! git diff --staged --quiet; then
             git commit -m "Update site index"
             git push origin main
-       
           fi
