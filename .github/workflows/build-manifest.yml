@@ -1,0 +1,63 @@
+name: Build Site Manifest
+on:
+  push:
+    branches: [ main ]
+    paths-ignore: [ 'manifest.js' ]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate manifest.js
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+
+            function scanRoot(rootDir) {
+              if (!fs.existsSync(rootDir)) return {};
+              const result = {};
+              for (const sub of fs.readdirSync(rootDir, { withFileTypes: true })) {
+                if (!sub.isDirectory()) continue;
+                const subPath = path.join(rootDir, sub.name);
+                result[sub.name] = [];
+                for (const file of fs.readdirSync(subPath, { withFileTypes: true })) {
+                  if (!file.isFile()) continue;
+                  if (file.name.endsWith(".html")) {
+                    result[sub.name].push({
+                      name: file.name,
+                      type: "html",
+                      path: `${rootDir}/${sub.name}/${file.name}`,
+                      content: fs.readFileSync(path.join(subPath, file.name), "utf8")
+                    });
+                  } else if (file.name.endsWith(".pdf")) {
+                    result[sub.name].push({
+                      name: file.name,
+                      type: "pdf",
+                      path: `${rootDir}/${sub.name}/${file.name}`
+                    });
+                  }
+                }
+              }
+              return result;
+            }
+
+            const manifest = {
+              Archive: scanRoot("Archive"),
+              library: scanRoot("library")
+            };
+
+            fs.writeFileSync("manifest.js", "window.SITE_MANIFEST = " + JSON.stringify(manifest) + ";\n");
+          '
+      - name: Commit manifest.js
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@://github.com"
+          git add manifest.js
+          git diff --staged --quiet || git commit -m "Update manifest.js"
+          git
+          push
