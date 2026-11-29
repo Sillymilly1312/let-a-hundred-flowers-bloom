@@ -201,3 +201,55 @@ p {
     width: 100% !important;
   }
 }
+
+/* Slide-out drawer sidebar ONLY on reader.html */
+body.reader-page .container {
+  display: block !important;
+  position: relative;
+}
+
+body.reader-page .main-column {
+  width: 100% !important;
+}
+
+body.reader-page .sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 210px !important;
+  height: 100vh;
+  background-color: #FFFFFF;
+  border-left: 2px solid #999999;
+  box-shadow: -3px 0 8px rgba(0, 0, 0, 0.25);
+  padding: 55px 15px 20px 15px !important;
+  box-sizing: border-box;
+  z-index: 1000;
+  overflow-y: auto;
+  transform: translateX(100%);
+  transition: transform 0.22s ease;
+}
+
+body.reader-page .sidebar.open {
+  transform: translateX(0);
+}
+
+.drawer-toggle {
+  position: fixed;
+  top: 14px;
+  right: 0;
+  z-index: 1001;
+  background-color: #8B0000;
+  color: #FFFFFF;
+  border: 1px solid #550000;
+  border-right: none;
+  padding: 7px 10px;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: -2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.drawer-toggle:hover {
+  background-color: #A50000;
+}
