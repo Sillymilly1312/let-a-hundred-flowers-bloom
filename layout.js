@@ -24,7 +24,7 @@ function loadSharedLayout() {
   if (headerPlaceholder) {
     headerPlaceholder.innerHTML = `
       <div class="header">
-        <div class="header-box">LOGO</div>
+        <div class="header-box"><img src="logo.png" alt="Logo"></div>
         <div>
           <h1 class="site-title">Let 100 Flowers Bloom <span class="site-subtitle">- a Compendium</span></h1>
         </div>
@@ -45,8 +45,8 @@ function loadSharedLayout() {
         <li><a href="contact-us.html">Contact Us</a></li>
       </ul>
 
-      <a href="#" class="badge">88x31 Badge 1</a>
-      <a href="#" class="badge">88x31 Badge 2</a>
+      <a href="https://www.marxists.org" class="badge"><img src="Icon1.png" alt="Marxists Internet Archive"></a>
+      <a href="https://libcom.org" class="badge"><img src="icon2.png" alt="Libcom.org"></a>
     `;
   }
 }
