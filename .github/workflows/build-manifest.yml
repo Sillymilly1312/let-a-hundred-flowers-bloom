@@ -30,15 +30,13 @@ jobs:
         if: steps.cache-poppler.outputs.cache-hit != 'true'
         run: sudo apt-get update && sudo apt-get install -y poppler-utils
 
-      - name: Generate index.js and extract rich text context
+      - name: Generate index.js without overwriting existing entries
         run: |
           cat << 'EOF' > /tmp/generate-index.js
           const fs = require("fs");
           const path = require("path");
           const vm = require("vm");
           const { execFileSync } = require("child_process");
-
-          const TITLE_VERSION = 2;
 
           function loadExistingByPath(indexPath) {
             const map = new Map();
@@ -89,84 +87,63 @@ jobs:
               .trim();
           }
 
-          function extractHtmlContext(filePath, fallbackName) {
+          function extractHtmlTitle(filePath, fallbackName) {
             const raw = fs.readFileSync(filePath, "utf8");
             const titleMatch = raw.match(/<title[^>]*>([^<]+)<\/title>/i);
+            if (titleMatch && titleMatch[1].trim()) return titleMatch[1].trim();
             const headingMatch = raw.match(/<h[1-3][^>]*>([\s\S]*?)<\/h[1-3]>/i);
-            const heading = headingMatch ? headingMatch[1].replace(/<[^>]+>/g, "").trim() : "";
-            const bodyText = raw
-              .replace(/<script[\s\S]*?<\/script>/gi, " ")
-              .replace(/<style[\s\S]*?<\/style>/gi, " ")
-              .replace(/<[^>]+>/g, " ")
-              .replace(/\s+/g, " ")
-              .trim();
-
-            const title = (titleMatch && titleMatch[1].trim()) || heading || cleanFilename(fallbackName);
-            return {
-              title,
-              excerpt: bodyText.slice(0, 240),
-              richContext: bodyText.slice(0, 1200)
-            };
+            if (headingMatch) {
+              const clean = headingMatch[1].replace(/<[^>]+>/g, "").trim();
+              if (clean) return clean;
+            }
+            return cleanFilename(fallbackName);
           }
 
-          function extractPdfContext(filePath, fallbackName) {
+          function extractPdfInfo(filePath, fallbackName) {
             let metaTitle = "";
-            let metaAuthor = "";
-            let lines = [];
+            let firstPageLines = [];
 
             try {
               const info = execFileSync("pdfinfo", [filePath], {
                 encoding: "utf8",
                 stdio: ["ignore", "pipe", "ignore"]
               });
-              const titleMatch = info.match(/^Title:\s*(.+)$/m);
-              if (titleMatch) {
-                const candidate = titleMatch[1].trim();
+              const match = info.match(/^Title:\s*(.+)$/m);
+              if (match) {
+                const candidate = match[1].trim();
                 if (
-                  candidate.length > 3 &&
-                  !/^(Microsoft Word|untitled|document|scan|http|www\.|page\s*\d+|\d+$)/i.test(candidate) &&
-                  !/\.(pdf|docx?|txt|html?)$/i.test(candidate)
+                  candidate &&
+                  candidate.length > 2 &&
+                  !/^(Microsoft Word|untitled|document|scan|http|www\.|\.pdf)/i.test(candidate) &&
+                  !candidate.endsWith(".pdf") &&
+                  !candidate.endsWith(".docx")
                 ) {
                   metaTitle = candidate;
-                }
-              }
-              const authorMatch = info.match(/^Author:\s*(.+)$/m);
-              if (authorMatch) {
-                const author = authorMatch[1].trim();
-                if (author.length > 2 && !/^(admin|user|owner|pc|windows|mac)/i.test(author)) {
-                  metaAuthor = author;
                 }
               }
             } catch (_) {}
 
             try {
-              const pages = execFileSync("pdftotext", ["-f", "1", "-l", "3", filePath, "-"], {
+              const page1 = execFileSync("pdftotext", ["-f", "1", "-l", "1", filePath, "-"], {
                 encoding: "utf8",
                 stdio: ["ignore", "pipe", "ignore"]
               });
-              lines = pages
+              firstPageLines = page1
                 .split(/\r?\n/)
                 .map(l => l.replace(/\s+/g, " ").trim())
                 .filter(l => l.length > 3 && !/^\d+$/.test(l) && !/^https?:\/\//i.test(l));
             } catch (_) {}
 
-            const heading = lines.slice(0, 2).join(" — ").slice(0, 140);
-            const title = metaTitle || heading || cleanFilename(fallbackName);
-            const excerpt = lines.slice(0, 6).join(" ").slice(0, 240);
-            const richContext = [
-              metaTitle ? `PDF Metadata Title: ${metaTitle}` : "",
-              metaAuthor ? `PDF Metadata Author: ${metaAuthor}` : "",
-              lines.join(" ").slice(0, 1200)
-            ].filter(Boolean).join("\n");
+            const titlePageHeading = firstPageLines.slice(0, 2).join(" — ").slice(0, 140);
+            const title = metaTitle || titlePageHeading || cleanFilename(fallbackName);
+            const excerpt = firstPageLines.slice(0, 6).join(" ").slice(0, 240);
 
-            return { title, excerpt, richContext };
+            return { title, excerpt };
           }
 
           function scanRoot(rootDir) {
             if (!fs.existsSync(rootDir)) return {};
             const result = {};
-            const llmContextMap = {};
-
             for (const sub of fs.readdirSync(rootDir, { withFileTypes: true })) {
               if (!sub.isDirectory()) continue;
               const subPath = path.join(rootDir, sub.name);
@@ -175,39 +152,31 @@ jobs:
                 if (!file.isFile()) continue;
                 const fullPath = path.join(subPath, file.name);
                 const relPath = `${rootDir}/${sub.name}/${file.name}`;
-                const stat = fs.statSync(fullPath);
-                const commitTime = getGitCommitTime(relPath);
 
-                const cached = existingByPath.get(relPath);
-                if (
-                  cached &&
-                  cached.size === stat.size &&
-                  cached.commitTime === commitTime &&
-                  cached.titleVersion === TITLE_VERSION
-                ) {
-                  result[sub.name].push(cached);
+                const existing = existingByPath.get(relPath);
+                if (existing) {
+                  result[sub.name].push(existing);
                   continue;
                 }
 
+                const stat = fs.statSync(fullPath);
+                const commitTime = getGitCommitTime(relPath);
+
                 if (file.name.endsWith(".html")) {
-                  const ctx = extractHtmlContext(fullPath, file.name);
-                  llmContextMap[relPath] = ctx.richContext;
                   result[sub.name].push({
                     name: file.name,
-                    title: ctx.title,
-                    excerpt: ctx.excerpt,
+                    title: extractHtmlTitle(fullPath, file.name),
                     type: "html",
                     path: relPath,
                     size: stat.size,
                     commitTime
                   });
                 } else if (file.name.toLowerCase().endsWith(".pdf")) {
-                  const ctx = extractPdfContext(fullPath, file.name);
-                  llmContextMap[relPath] = ctx.richContext;
+                  const pdfData = extractPdfInfo(fullPath, file.name);
                   result[sub.name].push({
                     name: file.name,
-                    title: ctx.title,
-                    excerpt: ctx.excerpt,
+                    title: pdfData.title,
+                    excerpt: pdfData.excerpt,
                     type: "pdf",
                     path: relPath,
                     size: stat.size,
@@ -216,146 +185,17 @@ jobs:
                 }
               }
             }
-            return { result, llmContextMap };
+            return result;
           }
 
-          const archiveScan = scanRoot("Archive");
-          const libraryScan = scanRoot("library");
-
           const indexData = {
-            Archive: archiveScan.result,
-            library: libraryScan.result
-          };
-
-          const allRichContext = {
-            ...archiveScan.llmContextMap,
-            ...libraryScan.llmContextMap
+            Archive: scanRoot("Archive"),
+            library: scanRoot("library")
           };
 
           fs.writeFileSync("index.js", "window.SITE_INDEX = " + JSON.stringify(indexData, null, 2) + ";\n");
-          fs.writeFileSync("/tmp/llm-context.json", JSON.stringify(allRichContext));
-          console.log(`Generated index.js (${Object.keys(allRichContext).length} items queued for titling).`);
           EOF
           node /tmp/generate-index.js
-
-      - name: Format new titles with LLM
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: |
-          cat << 'EOF' > /tmp/format-titles.js
-          const fs = require("fs");
-          const vm = require("vm");
-
-          const TITLE_VERSION = 2;
-          const API_KEY = process.env.GEMINI_API_KEY;
-          if (!API_KEY) {
-            console.log("GEMINI_API_KEY not set; skipping LLM title formatting.");
-            process.exit(0);
-          }
-
-          const code = fs.readFileSync("index.js", "utf8");
-          const sandbox = { window: {} };
-          vm.runInNewContext(code, sandbox);
-          const indexData = sandbox.window.SITE_INDEX;
-          const richContext = fs.existsSync("/tmp/llm-context.json")
-            ? JSON.parse(fs.readFileSync("/tmp/llm-context.json", "utf8"))
-            : {};
-
-          const refs = [];
-          for (const rootKey of Object.keys(indexData)) {
-            const rootVal = indexData[rootKey];
-            if (!rootVal || typeof rootVal !== "object") continue;
-            for (const subKey of Object.keys(rootVal)) {
-              const list = rootVal[subKey];
-              if (!Array.isArray(list)) continue;
-              for (const item of list) {
-                if (item && typeof item.path === "string" && item.titleVersion !== TITLE_VERSION) {
-                  refs.push(item);
-                }
-              }
-            }
-          }
-
-          console.log(`Found ${refs.length} items to title.`);
-          if (refs.length === 0) process.exit(0);
-
-          const SYSTEM_PROMPT = `You write clear, informative, specific titles for a personal political/historical document archive.
-          Each item includes its folder path, original filename, fallback title, and extracted text from pages 1-3.
-          Rules:
-          - Make every title concrete and descriptive so a reader immediately knows what the document is about.
-          - Preserve specific details from the filename or text (authors, dates, years, countries, organizations, report numbers, treaty/law names).
-          - Format books, speeches, and essays as "Title — Author (Year)" or "Title — Author" when clear from the text or filename.
-          - For official reports, laws, or datasets, use "Descriptive Subject — Issuing Body / Country (Year)".
-          - If the extracted text is empty (scanned PDF) and the filename already has meaningful words, expand/clean the filename into a full readable title without adding "(No Text)". Only note "[Scanned Document]" if the filename is just a number or random hash.
-          - Do not shorten an informative filename into a vague generic label.`;
-
-          async function cleanBatch(batch) {
-            const payload = batch.map((item, i) => ({
-              id: i,
-              folder: item.path.split("/").slice(0, -1).join("/"),
-              filename: item.name,
-              fallbackTitle: item.title || "",
-              extractedText: richContext[item.path] || item.excerpt || ""
-            }));
-
-            const res = await fetch(
-              `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${API_KEY}`,
-              {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                  systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-                  contents: [{ role: "user", parts: [{ text: JSON.stringify(payload) }] }],
-                  generationConfig: {
-                    responseMimeType: "application/json",
-                    responseSchema: {
-                      type: "ARRAY",
-                      items: {
-                        type: "OBJECT",
-                        properties: {
-                          id: { type: "INTEGER" },
-                          title: { type: "STRING" }
-                        },
-                        required: ["id", "title"]
-                      }
-                    }
-                  }
-                })
-              }
-            );
-
-            if (!res.ok) throw new Error(`API error ${res.status}: ${await res.text()}`);
-            const data = await res.json();
-            return JSON.parse(data.candidates?.[0]?.content?.parts?.[0]?.text || "[]");
-          }
-
-          (async () => {
-            try {
-              const BATCH_SIZE = 20;
-              for (let i = 0; i < refs.length; i += BATCH_SIZE) {
-                const batch = refs.slice(i, i + BATCH_SIZE);
-                console.log(`Formatting ${i + 1}-${Math.min(i + batch.length, refs.length)} of ${refs.length}...`);
-                const cleaned = await cleanBatch(batch);
-
-                for (const row of cleaned) {
-                  const target = batch[row.id];
-                  if (target && typeof row.title === "string" && row.title.trim()) {
-                    target.title = row.title.trim();
-                    target.titleVersion = TITLE_VERSION;
-                  }
-                }
-
-                fs.writeFileSync(
-                  "index.js",
-                  "window.SITE_INDEX = " + JSON.stringify(indexData, null, 2) + ";\n"
-                );
-              }
-            } catch (err) {
-              console.warn("LLM title formatting stopped early:", err.message);
-            }
-          })();
-          EOF
-          node /tmp/format-titles.js
 
       - name: Commit index.js
         run: |
