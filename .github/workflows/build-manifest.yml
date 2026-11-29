@@ -210,6 +210,11 @@ jobs:
           const vm = require("vm");
 
           const API_KEY = process.env.GEMINI_API_KEY;
+          if (!API_KEY) {
+            console.log("GEMINI_API_KEY not set; skipping LLM title formatting.");
+            process.exit(0);
+          }
+
           const code = fs.readFileSync("index.js", "utf8");
           const sandbox = { window: {} };
           vm.runInNewContext(code, sandbox);
