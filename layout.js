@@ -38,7 +38,7 @@ function loadSharedLayout() {
       <div class="menu-header">Site menu:</div>
       <ul class="nav-list">
         <li><a href="index.html">Home</a></li>
-        <li><a href="what-is-new.html">What is New</a></li>
+        <li><a href="whats-new.html">What is New</a></li>
         <li><a href="archive.html">Archive</a></li>
         <li><a href="library.html">Library</a></li>
         <li><a href="links.html">Links</a></li>
