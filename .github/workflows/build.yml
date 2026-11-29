@@ -229,6 +229,7 @@ jobs:
       - name: Publish APK to Releases
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
-          gh release create "v${{ github.run_number }}" app/build/outputs/apk/debug/app-debug.apk --title "PageSaver build ${{ github.run_number }}" --notes "Debug APK"
+          gh release create "v${{ github.run_number }}" app/build/outputs/apk/debug/app-debug.apk --target ${{ github.sha }}w --title "PageSaver build ${{ github.run_number }}" --notes "Debug APK"
           
