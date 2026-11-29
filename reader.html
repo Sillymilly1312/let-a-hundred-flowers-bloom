@@ -25,7 +25,6 @@
       margin-left: 15px !important;
       margin-right: 15px !important;
     }
-    /* Retro Progress Status Bar */
     .progress-bar-box {
       background-color: #F4F4F4;
       border: 1px solid #CCCCCC;
@@ -57,13 +56,15 @@
   </style>
 </head>
 <body class="reader-page">
+  <!-- Floating Arrow Tab to Slide Out the Shared Sidebar -->
+  <button type="button" class="drawer-toggle" id="drawer-toggle">&#9664; Menu</button>
+
   <div class="container">
     <div class="main-column">
       <div id="shared-header"></div>
 
       <div class="section-bar" id="doc-section">Document</div>
 
-      <!-- Sticky Reading Progress Tracker -->
       <div class="progress-bar-box" id="progress-box" style="display: none;">
         <span id="progress-text">Progress: 0% (Auto-saved)</span>
         <div class="progress-actions">
@@ -80,10 +81,29 @@
       </p>
     </div>
 
+    <!-- Shared Sidebar slides out from the right when toggled -->
     <div class="sidebar" id="shared-sidebar"></div>
   </div>
 
   <script>
+    // Slide-out drawer toggle logic
+    const drawerBtn = document.getElementById('drawer-toggle');
+    const sidebarEl = document.getElementById('shared-sidebar');
+
+    drawerBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = sidebarEl.classList.toggle('open');
+      drawerBtn.innerHTML = isOpen ? '&#9654; Close' : '&#9664; Menu';
+    });
+
+    // Close drawer if user taps on the document outside the menu
+    document.addEventListener('click', (e) => {
+      if (sidebarEl.classList.contains('open') && !sidebarEl.contains(e.target) && e.target !== drawerBtn) {
+        sidebarEl.classList.remove('open');
+        drawerBtn.innerHTML = '&#9664; Menu';
+      }
+    });
+
     const params = new URLSearchParams(window.location.search);
     const filePath = params.get('path');
     const docSection = params.get('section') || 'Archive';
@@ -126,14 +146,12 @@
       return doc.body.innerHTML;
     }
 
-    // Automatic Reading Progress Saver (Saved per document path in localStorage)
     function initReadingProgress(docKey) {
       const storageKey = 'read_progress_' + docKey;
       const progressBox = document.getElementById('progress-box');
       const progressText = document.getElementById('progress-text');
       progressBox.style.display = 'flex';
 
-      // Restore previous scroll position if saved
       const savedData = localStorage.getItem(storageKey);
       if (savedData) {
         try {
@@ -147,7 +165,6 @@
         } catch (e) {}
       }
 
-      // Save scroll position automatically as you read
       let saveTimeout;
       window.addEventListener('scroll', () => {
         const docHeight = document.documentElement.scrollHeight - window.innerHeight;
