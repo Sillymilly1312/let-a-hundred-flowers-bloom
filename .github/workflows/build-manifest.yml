@@ -2,7 +2,7 @@ name: Build Site Index
 on:
   push:
     branches: [ main ]
-    paths-ignore: [ 'index.js', 'thumbnails/**' ]
+    paths-ignore: [ 'index.js' ]
   workflow_dispatch:
 
 permissions:
@@ -17,17 +17,49 @@ jobs:
       - name: Install PDF utilities
         run: sudo apt-get update && sudo apt-get install -y poppler-utils
 
-      - name: Generate index.js with PDF metadata, title page text, and cover thumbnails
+      - name: Generate index.js with caching and no thumbnails
         run: |
           node -e '
             const fs = require("fs");
             const path = require("path");
+            const vm = require("vm");
             const { execFileSync } = require("child_process");
 
-            fs.mkdirSync("thumbnails", { recursive: true });
+            function loadExistingByPath(indexPath) {
+              const map = new Map();
+              if (!fs.existsSync(indexPath)) return map;
+              try {
+                const code = fs.readFileSync(indexPath, "utf8");
+                const sandbox = { window: {} };
+                vm.runInNewContext(code, sandbox);
+                const prev = sandbox.window.SITE_INDEX;
+                if (!prev || typeof prev !== "object") return map;
+
+                for (const rootKey of Object.keys(prev)) {
+                  const rootVal = prev[rootKey];
+                  if (!rootVal || typeof rootVal !== "object") continue;
+                  for (const subKey of Object.keys(rootVal)) {
+                    const list = rootVal[subKey];
+                    if (!Array.isArray(list)) continue;
+                    for (const item of list) {
+                      if (item && typeof item.path === "string") {
+                        map.set(item.path, item);
+                      }
+                    }
+                  }
+                }
+              } catch (_) {}
+              return map;
+            }
+
+            const existingByPath = loadExistingByPath("index.js");
 
             function cleanFilename(name) {
-              return name.replace(/\.[^/.]+$/, "").replace(/[-_+]+/g, " ").replace(/\s+/g, " ").trim();
+              return name
+                .replace(/\.[^/.]+$/, "")
+                .replace(/[-_+]+/g, " ")
+                .replace(/\s+/g, " ")
+                .trim();
             }
 
             function extractHtmlTitle(filePath, fallbackName) {
@@ -42,17 +74,18 @@ jobs:
               return cleanFilename(fallbackName);
             }
 
-            function extractPdfInfo(filePath, relPath, fallbackName) {
+            function extractPdfInfo(filePath, fallbackName) {
               let metaTitle = "";
               let firstPageLines = [];
 
-              // 1. Try PDF metadata Title via pdfinfo
               try {
-                const info = execFileSync("pdfinfo", [filePath], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+                const info = execFileSync("pdfinfo", [filePath], {
+                  encoding: "utf8",
+                  stdio: ["ignore", "pipe", "ignore"]
+                });
                 const match = info.match(/^Title:\s*(.+)$/m);
                 if (match) {
                   const candidate = match[1].trim();
-                  // Ignore useless auto-generated Word/scanner metadata titles
                   if (
                     candidate &&
                     candidate.length > 2 &&
@@ -65,7 +98,6 @@ jobs:
                 }
               } catch (_) {}
 
-              // 2. Extract Page 1 text via pdftotext
               try {
                 const page1 = execFileSync("pdftotext", ["-f", "1", "-l", "1", filePath, "-"], {
                   encoding: "utf8",
@@ -74,31 +106,14 @@ jobs:
                 firstPageLines = page1
                   .split(/\r?\n/)
                   .map(l => l.replace(/\s+/g, " ").trim())
-                  // Filter out page numbers, URLs, and single-character noise
                   .filter(l => l.length > 3 && !/^\d+$/.test(l) && !/^https?:\/\//i.test(l));
               } catch (_) {}
 
-              // 3. Render Page 1 cover thumbnail (300px wide PNG)
-              let thumbnail = null;
-              try {
-                const safeSlug = relPath.replace(/[^a-zA-Z0-9_-]/g, "_").replace(/_pdf$/i, "");
-                const outPrefix = path.join("thumbnails", safeSlug);
-                execFileSync("pdftoppm", ["-png", "-f", "1", "-l", "1", "-singlefile", "-scale-to", "300", filePath, outPrefix], {
-                  stdio: ["ignore", "ignore", "ignore"]
-                });
-                if (fs.existsSync(outPrefix + ".png")) {
-                  thumbnail = `thumbnails/${safeSlug}.png`;
-                }
-              } catch (_) {}
-
-              // Pick best title: PDF metadata > top lines of title page > cleaned filename
               const titlePageHeading = firstPageLines.slice(0, 2).join(" — ").slice(0, 140);
               const title = metaTitle || titlePageHeading || cleanFilename(fallbackName);
-
-              // Grab a short preview snippet from page 1 (useful for tooltips/cards)
               const excerpt = firstPageLines.slice(0, 6).join(" ").slice(0, 240);
 
-              return { title, excerpt, thumbnail };
+              return { title, excerpt };
             }
 
             function scanRoot(rootDir) {
@@ -112,23 +127,37 @@ jobs:
                   if (!file.isFile()) continue;
                   const fullPath = path.join(subPath, file.name);
                   const relPath = `${rootDir}/${sub.name}/${file.name}`;
+                  const stat = fs.statSync(fullPath);
+
+                  const cached = existingByPath.get(relPath);
+                  if (
+                    cached &&
+                    cached.size === stat.size &&
+                    cached.mtimeMs === stat.mtimeMs
+                  ) {
+                    result[sub.name].push(cached);
+                    continue;
+                  }
 
                   if (file.name.endsWith(".html")) {
                     result[sub.name].push({
                       name: file.name,
                       title: extractHtmlTitle(fullPath, file.name),
                       type: "html",
-                      path: relPath
+                      path: relPath,
+                      size: stat.size,
+                      mtimeMs: stat.mtimeMs
                     });
                   } else if (file.name.toLowerCase().endsWith(".pdf")) {
-                    const pdfData = extractPdfInfo(fullPath, relPath, file.name);
+                    const pdfData = extractPdfInfo(fullPath, file.name);
                     result[sub.name].push({
                       name: file.name,
                       title: pdfData.title,
                       excerpt: pdfData.excerpt,
-                      thumbnail: pdfData.thumbnail,
                       type: "pdf",
-                      path: relPath
+                      path: relPath,
+                      size: stat.size,
+                      mtimeMs: stat.mtimeMs
                     });
                   }
                 }
@@ -144,12 +173,12 @@ jobs:
             fs.writeFileSync("index.js", "window.SITE_INDEX = " + JSON.stringify(indexData, null, 2) + ";\n");
           '
 
-      - name: Commit index.js and thumbnails
+      - name: Commit index.js
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add index.js thumbnails/
+          git add index.js
           if ! git diff --staged --quiet; then
-            git commit -m "Update site index and cover thumbnails"
+            git commit -m "Update site index"
             git push origin main
           fi
