@@ -13,8 +13,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Cache poppler-utils
+        id: cache-poppler
+        uses: actions/cache@v4
+        with:
+          path: |
+            /usr/bin/pdfinfo
+            /usr/bin/pdftotext
+            /var/cache/apt/archives
+          key: poppler-utils-${{ runner.os }}-v1
 
       - name: Install PDF utilities
+        if: steps.cache-poppler.outputs.cache-hit != 'true'
         run: sudo apt-get update && sudo apt-get install -y poppler-utils
 
       - name: Generate index.js with caching and no thumbnails
@@ -50,6 +63,18 @@ jobs:
                 }
               } catch (_) {}
               return map;
+            }
+
+            function getGitCommitTime(relPath) {
+              try {
+                const out = execFileSync("git", ["log", "-1", "--format=%ct", "--", relPath], {
+                  encoding: "utf8",
+                  stdio: ["ignore", "pipe", "ignore"]
+                }).trim();
+                return out ? Number(out) : 0;
+              } catch (_) {
+                return 0;
+              }
             }
 
             const existingByPath = loadExistingByPath("index.js");
@@ -128,12 +153,13 @@ jobs:
                   const fullPath = path.join(subPath, file.name);
                   const relPath = `${rootDir}/${sub.name}/${file.name}`;
                   const stat = fs.statSync(fullPath);
+                  const commitTime = getGitCommitTime(relPath);
 
                   const cached = existingByPath.get(relPath);
                   if (
                     cached &&
                     cached.size === stat.size &&
-                    cached.mtimeMs === stat.mtimeMs
+                    cached.commitTime === commitTime
                   ) {
                     result[sub.name].push(cached);
                     continue;
@@ -146,7 +172,7 @@ jobs:
                       type: "html",
                       path: relPath,
                       size: stat.size,
-                      mtimeMs: stat.mtimeMs
+                      commitTime
                     });
                   } else if (file.name.toLowerCase().endsWith(".pdf")) {
                     const pdfData = extractPdfInfo(fullPath, file.name);
@@ -157,7 +183,7 @@ jobs:
                       type: "pdf",
                       path: relPath,
                       size: stat.size,
-                      mtimeMs: stat.mtimeMs
+                      commitTime
                     });
                   }
                 }
