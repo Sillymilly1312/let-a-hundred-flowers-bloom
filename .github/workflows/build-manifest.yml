@@ -202,7 +202,6 @@ jobs:
           node /tmp/generate-index.js
 
       - name: Format new titles with LLM
-        if: ${{ secrets.GEMINI_API_KEY != '' }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
