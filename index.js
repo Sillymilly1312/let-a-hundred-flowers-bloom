@@ -8,7 +8,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "Archive/countrydata/1977-17-cpk_anniversry.pdf",
         "size": 4320131,
-        "mtimeMs": 1795977549008.2346
+        "commitTime": 1795976566
       },
       {
         "name": "2026-July-September-Liberation-International.pdf",
@@ -17,7 +17,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "Archive/countrydata/2026-July-September-Liberation-International.pdf",
         "size": 4194946,
-        "mtimeMs": 1795977549021.2346
+        "commitTime": 1795976566
       },
       {
         "name": "240206-Plastic-Surgery-성형외과치료법-_ENG(1).pdf",
@@ -26,7 +26,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "Archive/countrydata/240206-Plastic-Surgery-성형외과치료법-_ENG(1).pdf",
         "size": 94994,
-        "mtimeMs": 1795977549022.2346
+        "commitTime": 1795976566
       },
       {
         "name": "240611-Residents-registration-law-공민등록법-_ENG.pdf",
@@ -35,7 +35,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "Archive/countrydata/240611-Residents-registration-law-공민등록법-_ENG.pdf",
         "size": 115013,
-        "mtimeMs": 1795977549022.2346
+        "commitTime": 1795976566
       },
       {
         "name": "Autonomous_Government_II (1).pdf",
@@ -44,7 +44,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "Archive/countrydata/Autonomous_Government_II (1).pdf",
         "size": 5235778,
-        "mtimeMs": 1795977549030.2344
+        "commitTime": 1795976566
       },
       {
         "name": "B17-Fundamentals-of-Political-Economy-1st-Printing.pdf",
@@ -53,7 +53,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "Archive/countrydata/B17-Fundamentals-of-Political-Economy-1st-Printing.pdf",
         "size": 2465891,
-        "mtimeMs": 1795977549038.2344
+        "commitTime": 1795976566
       },
       {
         "name": "Baath.pdf",
@@ -62,7 +62,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "Archive/countrydata/Baath.pdf",
         "size": 520063,
-        "mtimeMs": 1795977549040.2344
+        "commitTime": 1795976566
       },
       {
         "name": "CJOZSZTEPVVOCWJVUPPZVWPAPUOFGF.pdf",
@@ -71,7 +71,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "Archive/countrydata/CJOZSZTEPVVOCWJVUPPZVWPAPUOFGF.pdf",
         "size": 357439,
-        "mtimeMs": 1795977549041.2344
+        "commitTime": 1795976566
       },
       {
         "name": "CS-North-Korea.pdf",
@@ -80,7 +80,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "Archive/countrydata/CS-North-Korea.pdf",
         "size": 87930591,
-        "mtimeMs": 1795977549158.2334
+        "commitTime": 1795976566
       },
       {
         "name": "Chen2021_SSChinaSymposium.pdf",
@@ -89,7 +89,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "Archive/countrydata/Chen2021_SSChinaSymposium.pdf",
         "size": 248967,
-        "mtimeMs": 1795977549161.2334
+        "commitTime": 1795976566
       },
       {
         "name": "China _Crossroads Socialism_ An Unofficial Manifesto for -- Erjin Chen .pdf",
@@ -98,7 +98,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "Archive/countrydata/China _Crossroads Socialism_ An Unofficial Manifesto for -- Erjin Chen .pdf",
         "size": 2986393,
-        "mtimeMs": 1795977549169.2334
+        "commitTime": 1795976566
       },
       {
         "name": "Fascism, Fascisation, Antifascism - Historical Materialism.pdf",
@@ -107,7 +107,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "Archive/countrydata/Fascism, Fascisation, Antifascism - Historical Materialism.pdf",
         "size": 1068101,
-        "mtimeMs": 1795977549172.2334
+        "commitTime": 1795976566
       },
       {
         "name": "GERMAN_DEMOCRATIC_REPUBLIC_1967.PDF",
@@ -116,7 +116,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "Archive/countrydata/GERMAN_DEMOCRATIC_REPUBLIC_1967.PDF",
         "size": 16777,
-        "mtimeMs": 1795977549172.2334
+        "commitTime": 1795976566
       },
       {
         "name": "IF10539.13 (1).pdf",
@@ -125,7 +125,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "Archive/countrydata/IF10539.13 (1).pdf",
         "size": 244352,
-        "mtimeMs": 1795977549173.2332
+        "commitTime": 1795976566
       },
       {
         "name": "Illicit-Economies.-June-2022.-Transparencia-Venezuela-ENG.pdf",
@@ -134,7 +134,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "Archive/countrydata/Illicit-Economies.-June-2022.-Transparencia-Venezuela-ENG.pdf",
         "size": 18763984,
-        "mtimeMs": 1795977549238.2327
+        "commitTime": 1795976566
       },
       {
         "name": "Jasmin+Aguilar.pdf",
@@ -143,7 +143,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "Archive/countrydata/Jasmin+Aguilar.pdf",
         "size": 672165,
-        "mtimeMs": 1795977549241.2327
+        "commitTime": 1795976566
       },
       {
         "name": "Marxism-in-the-United-States-A-History-of-the-American-Left-Paul-Buhle-z-lib.org_-1.pdf",
@@ -152,7 +152,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "Archive/countrydata/Marxism-in-the-United-States-A-History-of-the-American-Left-Paul-Buhle-z-lib.org_-1.pdf",
         "size": 6000815,
-        "mtimeMs": 1795977549262.2324
+        "commitTime": 1795976566
       },
       {
         "name": "On socialist democracy and the Chinese legal system _ the Li.pdf",
@@ -161,7 +161,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "Archive/countrydata/On socialist democracy and the Chinese legal system _ the Li.pdf",
         "size": 10260448,
-        "mtimeMs": 1795977549305.2322
+        "commitTime": 1795976566
       },
       {
         "name": "PoliticalEconomyTextbook-Rumyantsev-Progress-1983-OCR.pdf",
@@ -170,7 +170,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "Archive/countrydata/PoliticalEconomyTextbook-Rumyantsev-Progress-1983-OCR.pdf",
         "size": 30855891,
-        "mtimeMs": 1795977549426.2312
+        "commitTime": 1795976566
       },
       {
         "name": "R42659.8 (1).pdf",
@@ -179,7 +179,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "Archive/countrydata/R42659.8 (1).pdf",
         "size": 1542423,
-        "mtimeMs": 1795977549432.2312
+        "commitTime": 1795976566
       },
       {
         "name": "R45825.3 (1).pdf",
@@ -188,7 +188,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "Archive/countrydata/R45825.3 (1).pdf",
         "size": 1010938,
-        "mtimeMs": 1795977549436.2312
+        "commitTime": 1795976566
       },
       {
         "name": "RAND_MG379 (1).pdf",
@@ -197,7 +197,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "Archive/countrydata/RAND_MG379 (1).pdf",
         "size": 950129,
-        "mtimeMs": 1795977549440.2312
+        "commitTime": 1795976566
       },
       {
         "name": "Rise-of-the-Criminal-Hybrid-State-in-Venezuela-InSight-Crime-1.pdf",
@@ -206,7 +206,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "Archive/countrydata/Rise-of-the-Criminal-Hybrid-State-in-Venezuela-InSight-Crime-1.pdf",
         "size": 8690542,
-        "mtimeMs": 1795977549456.231
+        "commitTime": 1795976566
       },
       {
         "name": "RobinsonRaceAndClassArticle.pdf",
@@ -215,7 +215,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "Archive/countrydata/RobinsonRaceAndClassArticle.pdf",
         "size": 157185,
-        "mtimeMs": 1795977549457.231
+        "commitTime": 1795976566
       },
       {
         "name": "SRB-26-NS-02-PT-FINAL_Public.pdf",
@@ -224,7 +224,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "Archive/countrydata/SRB-26-NS-02-PT-FINAL_Public.pdf",
         "size": 926850,
-        "mtimeMs": 1795977549460.231
+        "commitTime": 1795976566
       },
       {
         "name": "Sirianni.pdf",
@@ -233,7 +233,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "Archive/countrydata/Sirianni.pdf",
         "size": 2350360,
-        "mtimeMs": 1795977549471.231
+        "commitTime": 1795976566
       },
       {
         "name": "The difficult art of sustaining alternative governance the case of the EZLN (1).pdf",
@@ -242,7 +242,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "Archive/countrydata/The difficult art of sustaining alternative governance the case of the EZLN (1).pdf",
         "size": 1483672,
-        "mtimeMs": 1795977549476.2307
+        "commitTime": 1795976566
       },
       {
         "name": "The20Economy20and20Class20Structure20of20German20-20Alfred20Sohn-Rethel.pdf",
@@ -251,7 +251,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "Archive/countrydata/The20Economy20and20Class20Structure20of20German20-20Alfred20Sohn-Rethel.pdf",
         "size": 4140354,
-        "mtimeMs": 1795977549493.2307
+        "commitTime": 1795976566
       },
       {
         "name": "UNIDAD-951_translated_eng.pdf",
@@ -260,7 +260,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "Archive/countrydata/UNIDAD-951_translated_eng.pdf",
         "size": 652139,
-        "mtimeMs": 1795977549496.2307
+        "commitTime": 1795976566
       },
       {
         "name": "We_Created_Chavez_A_Peoples_History_of_t (1).pdf",
@@ -269,7 +269,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "Archive/countrydata/We_Created_Chavez_A_Peoples_History_of_t (1).pdf",
         "size": 2923212,
-        "mtimeMs": 1795977549509.2305
+        "commitTime": 1795976566
       },
       {
         "name": "What Makes Systemic Racism Systemic.pdf",
@@ -278,7 +278,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "Archive/countrydata/What Makes Systemic Racism Systemic.pdf",
         "size": 196671,
-        "mtimeMs": 1795977549510.2305
+        "commitTime": 1795976566
       },
       {
         "name": "Whither China.pdf",
@@ -287,7 +287,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "Archive/countrydata/Whither China.pdf",
         "size": 239570,
-        "mtimeMs": 1795977549511.2305
+        "commitTime": 1795976566
       },
       {
         "name": "carnegieendowment-org-research-2023-09-polarization-democracy-and-political-viol.pdf",
@@ -296,7 +296,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "Archive/countrydata/carnegieendowment-org-research-2023-09-polarization-democracy-and-political-viol.pdf",
         "size": 8378449,
-        "mtimeMs": 1795977549535.2302
+        "commitTime": 1795976566
       },
       {
         "name": "crisiswatch-september-2026-latin-america (1).pdf",
@@ -305,7 +305,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "Archive/countrydata/crisiswatch-september-2026-latin-america (1).pdf",
         "size": 164865,
-        "mtimeMs": 1795977549536.2302
+        "commitTime": 1795976566
       },
       {
         "name": "eln-voces-net-2026-05-04-aclaramos-las-mentiras- (1).pdf",
@@ -314,7 +314,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "Archive/countrydata/eln-voces-net-2026-05-04-aclaramos-las-mentiras- (1).pdf",
         "size": 907569,
-        "mtimeMs": 1795977549538.2302
+        "commitTime": 1795976566
       },
       {
         "name": "english-elpais-com-international-2026-01-07-chavismo-factions-divide-up-presiden (1).pdf",
@@ -323,7 +323,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "Archive/countrydata/english-elpais-com-international-2026-01-07-chavismo-factions-divide-up-presiden (1).pdf",
         "size": 552519,
-        "mtimeMs": 1795977549539.2302
+        "commitTime": 1795976566
       },
       {
         "name": "enzo-traverso-understanding-the-nazi-genocide-marxism-after-auschwitz.pdf",
@@ -332,7 +332,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "Archive/countrydata/enzo-traverso-understanding-the-nazi-genocide-marxism-after-auschwitz.pdf",
         "size": 1117054,
-        "mtimeMs": 1795977549542.2302
+        "commitTime": 1795976566
       },
       {
         "name": "north_korean_Leadership 2.pdf",
@@ -341,7 +341,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "Archive/countrydata/north_korean_Leadership 2.pdf",
         "size": 1557648,
-        "mtimeMs": 1795977549545.2302
+        "commitTime": 1795976566
       },
       {
         "name": "wross,+furr.pdf",
@@ -350,7 +350,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "Archive/countrydata/wross,+furr.pdf",
         "size": 345208,
-        "mtimeMs": 1795977549546.2302
+        "commitTime": 1795976566
       },
       {
         "name": "www-miamiherald-com-news-nation-world-world-americas-venezuela-article315655197- (1).pdf",
@@ -359,7 +359,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "Archive/countrydata/www-miamiherald-com-news-nation-world-world-americas-venezuela-article315655197- (1).pdf",
         "size": 838379,
-        "mtimeMs": 1795977549549.2302
+        "commitTime": 1795976566
       },
       {
         "name": "www-nodal-am-2026-11-el-eln-informo-que-el-bombardeo-en-apure-mato-a-civiles-ven....pdf",
@@ -368,7 +368,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "Archive/countrydata/www-nodal-am-2026-11-el-eln-informo-que-el-bombardeo-en-apure-mato-a-civiles-ven....pdf",
         "size": 911032,
-        "mtimeMs": 1795977549551.2302
+        "commitTime": 1795976566
       }
     ],
     "internet": [],
@@ -383,7 +383,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/Guerilla/1961-pwpa.pdf",
         "size": 758217,
-        "mtimeMs": 1795977549560.2302
+        "commitTime": 1795976566
       },
       {
         "name": "Building_the_Commune_Insurgent_Governmen.pdf",
@@ -392,7 +392,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/Guerilla/Building_the_Commune_Insurgent_Governmen.pdf",
         "size": 186282,
-        "mtimeMs": 1795977549561.2302
+        "commitTime": 1795976566
       },
       {
         "name": "MCWP 3-33.5 Insurgencies and Countering Insurgencies (1).pdf",
@@ -401,7 +401,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/Guerilla/MCWP 3-33.5 Insurgencies and Countering Insurgencies (1).pdf",
         "size": 5956695,
-        "mtimeMs": 1795977549572.23
+        "commitTime": 1795976566
       },
       {
         "name": "MarighellaManual.pdf",
@@ -410,7 +410,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/Guerilla/MarighellaManual.pdf",
         "size": 491845,
-        "mtimeMs": 1795977549573.23
+        "commitTime": 1795976566
       },
       {
         "name": "Mini-Manual_of_the_Urban_Guerrilla_Carlos_Marighella_1969.pdf",
@@ -419,7 +419,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/Guerilla/Mini-Manual_of_the_Urban_Guerrilla_Carlos_Marighella_1969.pdf",
         "size": 279560,
-        "mtimeMs": 1795977549574.23
+        "commitTime": 1795976566
       },
       {
         "name": "PeoplesWarPeoplesArmy2023.pdf",
@@ -428,7 +428,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/Guerilla/PeoplesWarPeoplesArmy2023.pdf",
         "size": 437697,
-        "mtimeMs": 1795977549576.23
+        "commitTime": 1795976566
       },
       {
         "name": "peoples-defense-committee-program.pdf",
@@ -437,7 +437,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/Guerilla/peoples-defense-committee-program.pdf",
         "size": 75470,
-        "mtimeMs": 1795977549576.23
+        "commitTime": 1795976566
       }
     ],
     "Juche": [
@@ -448,7 +448,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/Juche/02.pdf",
         "size": 1439440,
-        "mtimeMs": 1795977549582.23
+        "commitTime": 1795976566
       },
       {
         "name": "04.pdf",
@@ -457,7 +457,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/Juche/04.pdf",
         "size": 1440843,
-        "mtimeMs": 1795977549588.23
+        "commitTime": 1795976566
       },
       {
         "name": "09.pdf",
@@ -466,7 +466,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/Juche/09.pdf",
         "size": 1235652,
-        "mtimeMs": 1795977549592.2297
+        "commitTime": 1795976566
       },
       {
         "name": "15.pdf",
@@ -475,7 +475,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/Juche/15.pdf",
         "size": 1623511,
-        "mtimeMs": 1795977549598.2297
+        "commitTime": 1795976566
       },
       {
         "name": "16.pdf",
@@ -484,7 +484,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/Juche/16.pdf",
         "size": 1397208,
-        "mtimeMs": 1795977549604.2297
+        "commitTime": 1795976566
       },
       {
         "name": "3038.pdf",
@@ -493,7 +493,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/Juche/3038.pdf",
         "size": 135337,
-        "mtimeMs": 1795977549604.2297
+        "commitTime": 1795976566
       },
       {
         "name": "4042.pdf",
@@ -502,7 +502,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/Juche/4042.pdf",
         "size": 212180,
-        "mtimeMs": 1795977549605.2297
+        "commitTime": 1795976566
       },
       {
         "name": "DPRK constitution (2019).pdf",
@@ -511,7 +511,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/Juche/DPRK constitution (2019).pdf",
         "size": 212448,
-        "mtimeMs": 1795977549606.2297
+        "commitTime": 1795976566
       },
       {
         "name": "Facts and Figures about the DPRK.pdf",
@@ -520,7 +520,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/Juche/Facts and Figures about the DPRK.pdf",
         "size": 4642700,
-        "mtimeMs": 1795977549611.2297
+        "commitTime": 1795976566
       },
       {
         "name": "KFA-UK-Juche-Philosophy.-A-short-study-guide.pdf",
@@ -529,7 +529,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/Juche/KFA-UK-Juche-Philosophy.-A-short-study-guide.pdf",
         "size": 1478941,
-        "mtimeMs": 1795977549616.2297
+        "commitTime": 1795976566
       },
       {
         "name": "KimIlSung-Works-05-OCR.pdf",
@@ -538,7 +538,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/Juche/KimIlSung-Works-05-OCR.pdf",
         "size": 1226222,
-        "mtimeMs": 1795977549621.2295
+        "commitTime": 1795976566
       },
       {
         "name": "KimJongIl-SelectedWorks-09.pdf",
@@ -547,7 +547,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/Juche/KimJongIl-SelectedWorks-09.pdf",
         "size": 1154729,
-        "mtimeMs": 1795977549626.2295
+        "commitTime": 1795976566
       },
       {
         "name": "KimJongIl-SelectedWorks-11.pdf",
@@ -556,7 +556,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/Juche/KimJongIl-SelectedWorks-11.pdf",
         "size": 1509874,
-        "mtimeMs": 1795977549631.2295
+        "commitTime": 1795976566
       },
       {
         "name": "KimJongIl-SelectedWorks-13.pdf",
@@ -565,7 +565,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/Juche/KimJongIl-SelectedWorks-13.pdf",
         "size": 1305868,
-        "mtimeMs": 1795977549637.2295
+        "commitTime": 1795976566
       },
       {
         "name": "KimJongIl-SelectedWorks-14.pdf",
@@ -574,7 +574,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/Juche/KimJongIl-SelectedWorks-14.pdf",
         "size": 1285686,
-        "mtimeMs": 1795977549642.2295
+        "commitTime": 1795976566
       },
       {
         "name": "On-The-Art-Of-The-Cinema.pdf",
@@ -583,7 +583,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/Juche/On-The-Art-Of-The-Cinema.pdf",
         "size": 1305808,
-        "mtimeMs": 1795977549647.2295
+        "commitTime": 1795976566
       },
       {
         "name": "On-The-Juche-Idea.pdf",
@@ -592,7 +592,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/Juche/On-The-Juche-Idea.pdf",
         "size": 434839,
-        "mtimeMs": 1795977549649.2295
+        "commitTime": 1795976566
       },
       {
         "name": "OnTheFundamentals2024.pdf",
@@ -601,7 +601,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/Juche/OnTheFundamentals2024.pdf",
         "size": 352362,
-        "mtimeMs": 1795977549650.2295
+        "commitTime": 1795976566
       },
       {
         "name": "Respected Comrade Kim Jong Un_s Policy Speech .pdf",
@@ -610,7 +610,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/Juche/Respected Comrade Kim Jong Un_s Policy Speech .pdf",
         "size": 658013,
-        "mtimeMs": 1795977549652.2292
+        "commitTime": 1795976566
       },
       {
         "name": "Selected-Works-15.pdf",
@@ -619,7 +619,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/Juche/Selected-Works-15.pdf",
         "size": 1225747,
-        "mtimeMs": 1795977549657.2292
+        "commitTime": 1795976566
       },
       {
         "name": "SocialismIsAScience2022.pdf",
@@ -628,7 +628,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/Juche/SocialismIsAScience2022.pdf",
         "size": 317479,
-        "mtimeMs": 1795977549658.2292
+        "commitTime": 1795976566
       },
       {
         "name": "education.pdf",
@@ -637,7 +637,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/Juche/education.pdf",
         "size": 171329,
-        "mtimeMs": 1795977549659.2292
+        "commitTime": 1795976566
       }
     ],
     "Lenin": [
@@ -648,7 +648,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/Lenin/ToTheRuralPoor2024.pdf",
         "size": 412447,
-        "mtimeMs": 1795977549660.2292
+        "commitTime": 1795976566
       },
       {
         "name": "swlenin1.pdf",
@@ -657,7 +657,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/Lenin/swlenin1.pdf",
         "size": 41605843,
-        "mtimeMs": 1795977549815.228
+        "commitTime": 1795976566
       },
       {
         "name": "swlenin2.pdf",
@@ -666,7 +666,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/Lenin/swlenin2.pdf",
         "size": 39559668,
-        "mtimeMs": 1795977549964.2268
+        "commitTime": 1795976566
       },
       {
         "name": "swlenin3.pdf",
@@ -675,7 +675,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/Lenin/swlenin3.pdf",
         "size": 39198750,
-        "mtimeMs": 1795977550112.2256
+        "commitTime": 1795976566
       },
       {
         "name": "www-marxists-org-archive-lenin-works-1918-may-09-htm.pdf",
@@ -684,7 +684,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/Lenin/www-marxists-org-archive-lenin-works-1918-may-09-htm.pdf",
         "size": 266859,
-        "mtimeMs": 1795977550114.2256
+        "commitTime": 1795976566
       }
     ],
     "Marx-Engels": [
@@ -694,7 +694,7 @@ window.SITE_INDEX = {
         "type": "html",
         "path": "library/Marx-Engels/on_authority.html",
         "size": 9881,
-        "mtimeMs": 1795977550115.2427
+        "commitTime": 1795934851
       }
     ],
     "Stalin": [
@@ -705,7 +705,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/Stalin/C01-Foundations-of-Leninism-6th-Printing.pdf",
         "size": 806656,
-        "mtimeMs": 1795977550117.2256
+        "commitTime": 1795976566
       },
       {
         "name": "MasteringBolshevism2022.pdf",
@@ -714,7 +714,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/Stalin/MasteringBolshevism2022.pdf",
         "size": 428129,
-        "mtimeMs": 1795977550118.2256
+        "commitTime": 1795976566
       }
     ],
     "USU": [
@@ -725,7 +725,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/USU/Mutual Aid for Wheeling.pdf",
         "size": 68067,
-        "mtimeMs": 1795977550119.2256
+        "commitTime": 1795976566
       },
       {
         "name": "Proceedings-of-the-Second-Convention(2).pdf",
@@ -734,7 +734,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/USU/Proceedings-of-the-Second-Convention(2).pdf",
         "size": 483555,
-        "mtimeMs": 1795977550120.2256
+        "commitTime": 1795976566
       },
       {
         "name": "Struggle-Interior-Pocketbook.pdf",
@@ -743,7 +743,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/USU/Struggle-Interior-Pocketbook.pdf",
         "size": 337695,
-        "mtimeMs": 1795977550122.2256
+        "commitTime": 1795976566
       },
       {
         "name": "Study-Group-Interior-Pocketbook (1).pdf",
@@ -752,7 +752,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/USU/Study-Group-Interior-Pocketbook (1).pdf",
         "size": 687968,
-        "mtimeMs": 1795977550124.2256
+        "commitTime": 1795976566
       },
       {
         "name": "Study-Group-Interior-Pocketbook.pdf",
@@ -761,7 +761,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/USU/Study-Group-Interior-Pocketbook.pdf",
         "size": 687968,
-        "mtimeMs": 1795977550126.2256
+        "commitTime": 1795976566
       },
       {
         "name": "Ten-Common-Misconceptions-Big.pdf",
@@ -770,7 +770,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/USU/Ten-Common-Misconceptions-Big.pdf",
         "size": 204188,
-        "mtimeMs": 1795977550127.2256
+        "commitTime": 1795976566
       },
       {
         "name": "mpdf.pdf",
@@ -779,7 +779,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/USU/mpdf.pdf",
         "size": 75664,
-        "mtimeMs": 1795977550127.2256
+        "commitTime": 1795976566
       }
     ],
     "anarchist": [
@@ -790,7 +790,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/anarchist/Dual Power_ A Strategy To Build Socialism In Our Time – LIBERTARIAN SOCIALIST CAUCUS.pdf",
         "size": 403462,
-        "mtimeMs": 1795977550129.2256
+        "commitTime": 1795976566
       }
     ],
     "chile": [
@@ -801,7 +801,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/chile/Eden_Medina_Cybernetic_Revolutionaries.pdf",
         "size": 4902193,
-        "mtimeMs": 1795977550152.2253
+        "commitTime": 1795976566
       },
       {
         "name": "HistoryIsOursPeopleMakeHistory2023.pdf",
@@ -810,7 +810,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/chile/HistoryIsOursPeopleMakeHistory2023.pdf",
         "size": 678751,
-        "mtimeMs": 1795977550154.2253
+        "commitTime": 1795976566
       }
     ],
     "china": [
@@ -821,7 +821,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/china/ZhangChunqiao-BourgeoisRight-1958-English.pdf",
         "size": 137173,
-        "mtimeMs": 1795977550155.2253
+        "commitTime": 1795976566
       }
     ],
     "cuba": [],
@@ -833,7 +833,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/eco/ECOLOGY AGAINST CAPITALISM -- Foster, John Bellamy -- Illustrated, PS, 2002 -- MONTHLY REVIEW PRESS NEW YORK -- 9781583670552 -- f3f350683857e589bdf5ca12644f676d -- Anna’s Archive (1).pdf",
         "size": 7447024,
-        "mtimeMs": 1795977550279.2244
+        "commitTime": 1795976566
       },
       {
         "name": "Socialism_or_Extinction_Climate_Automation_and_War_in_the_Final.pdf",
@@ -842,7 +842,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/eco/Socialism_or_Extinction_Climate_Automation_and_War_in_the_Final.pdf",
         "size": 5382698,
-        "mtimeMs": 1795977550299.224
+        "commitTime": 1795976566
       },
       {
         "name": "henryk-grossmann-the-law-of-accumulation-and-breakdown-of-the-capitalist-system-being-also-a-theory-of-crises.pdf",
@@ -851,7 +851,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/eco/henryk-grossmann-the-law-of-accumulation-and-breakdown-of-the-capitalist-system-being-also-a-theory-of-crises.pdf",
         "size": 3885592,
-        "mtimeMs": 1795977550315.2239
+        "commitTime": 1795976566
       }
     ],
     "fasc": [
@@ -862,7 +862,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/fasc/THAT COLOSSAL WRECK_ GENOCIDE, IMPERIALIST COMPETITION AND WAR-2 (1).pdf",
         "size": 452062,
-        "mtimeMs": 1795977550317.2239
+        "commitTime": 1795976566
       },
       {
         "name": "dutt.pdf",
@@ -871,7 +871,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/fasc/dutt.pdf",
         "size": 537064,
-        "mtimeMs": 1795977550319.2239
+        "commitTime": 1795976566
       },
       {
         "name": "fascism-what-it-is-trotsky.pdf",
@@ -880,7 +880,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/fasc/fascism-what-it-is-trotsky.pdf",
         "size": 569920,
-        "mtimeMs": 1795977550321.2239
+        "commitTime": 1795976566
       }
     ],
     "iskra": [
@@ -891,7 +891,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/iskra/Ecosocialism _ a radical alternative to capitalist -- Michael Löwy -- Chicago, Illinois, Illinois, 2015 -- Haymarket Books -- 9781608464715 -- 4f103ce51a5197c439952af97d721c55 -- Anna’s Archive.pdf",
         "size": 1396777,
-        "mtimeMs": 1795977550326.2239
+        "commitTime": 1795976566
       },
       {
         "name": "Iskra+Books+-+Communism,+the+Highest+Stage+of+Ecology+-+w.pdf",
@@ -900,7 +900,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/iskra/Iskra+Books+-+Communism,+the+Highest+Stage+of+Ecology+-+w.pdf",
         "size": 4660187,
-        "mtimeMs": 1795977550338.2239
+        "commitTime": 1795976566
       },
       {
         "name": "Iskra+Books+-+For+Land+Capital+As+Extinction+-+Original.pdf",
@@ -909,7 +909,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/iskra/Iskra+Books+-+For+Land+Capital+As+Extinction+-+Original.pdf",
         "size": 2372533,
-        "mtimeMs": 1795977550345.2236
+        "commitTime": 1795976566
       },
       {
         "name": "Iskra+Books+-+The+Long+Transition+-+w.pdf",
@@ -918,7 +918,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/iskra/Iskra+Books+-+The+Long+Transition+-+w.pdf",
         "size": 3837801,
-        "mtimeMs": 1795977550361.2236
+        "commitTime": 1795976566
       },
       {
         "name": "fearless_book_en.pdf",
@@ -927,7 +927,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/iskra/fearless_book_en.pdf",
         "size": 1244760,
-        "mtimeMs": 1795977550365.2236
+        "commitTime": 1795976566
       },
       {
         "name": "pdf-history-is-marching_compress.pdf",
@@ -936,7 +936,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/iskra/pdf-history-is-marching_compress.pdf",
         "size": 813587,
-        "mtimeMs": 1795977550368.2236
+        "commitTime": 1795976566
       }
     ],
     "leftcom": [
@@ -947,7 +947,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/leftcom/Hierarchy beyond top-down control.pdf",
         "size": 182422,
-        "mtimeMs": 1795977550370.2234
+        "commitTime": 1795976566
       },
       {
         "name": "Ronald Kowalski - The Bolshevik Party in Conflict The Left Communist Opposition of 1918.pdf",
@@ -956,7 +956,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/leftcom/Ronald Kowalski - The Bolshevik Party in Conflict The Left Communist Opposition of 1918.pdf",
         "size": 2805623,
-        "mtimeMs": 1795977550379.2234
+        "commitTime": 1795976566
       },
       {
         "name": "Sirianni(1).pdf",
@@ -965,7 +965,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/leftcom/Sirianni(1).pdf",
         "size": 2350360,
-        "mtimeMs": 1795977550391.2234
+        "commitTime": 1795976566
       },
       {
         "name": "Yiching Wu-The Cultural Revolution at the Margins_ Chinese Socialism in Crisis-Harvard University Press (2014).pdf",
@@ -974,7 +974,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/leftcom/Yiching Wu-The Cultural Revolution at the Margins_ Chinese Socialism in Crisis-Harvard University Press (2014).pdf",
         "size": 1327905,
-        "mtimeMs": 1795977550395.2234
+        "commitTime": 1795976566
       },
       {
         "name": "www.marxists.org-2.pdf",
@@ -983,7 +983,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/leftcom/www.marxists.org-2.pdf",
         "size": 61171,
-        "mtimeMs": 1795977550424.2231
+        "commitTime": 1795976566
       },
       {
         "name": "www.marxists.org.pdf",
@@ -992,7 +992,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/leftcom/www.marxists.org.pdf",
         "size": 199932,
-        "mtimeMs": 1795977550425.2231
+        "commitTime": 1795976566
       }
     ],
     "marx-engles": [
@@ -1003,7 +1003,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/marx-engles/sw.pdf",
         "size": 38210219,
-        "mtimeMs": 1795977550566.222
+        "commitTime": 1795976566
       }
     ],
     "mlrh": [
@@ -1014,7 +1014,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/mlrh/A Marxist-Leninist Study of American Communist Organisations (1)-1.pdf",
         "size": 141268,
-        "mtimeMs": 1795977550567.222
+        "commitTime": 1795976566
       },
       {
         "name": "FlyingSaucers2023.pdf",
@@ -1023,7 +1023,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/mlrh/FlyingSaucers2023.pdf",
         "size": 412346,
-        "mtimeMs": 1795977550569.222
+        "commitTime": 1795976566
       },
       {
         "name": "HowToBeAGoodCommunist2022.pdf",
@@ -1032,7 +1032,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/mlrh/HowToBeAGoodCommunist2022.pdf",
         "size": 587249,
-        "mtimeMs": 1795977550571.222
+        "commitTime": 1795976566
       },
       {
         "name": "IntroToCommunism2022.pdf",
@@ -1041,7 +1041,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/mlrh/IntroToCommunism2022.pdf",
         "size": 278926,
-        "mtimeMs": 1795977550572.222
+        "commitTime": 1795976566
       },
       {
         "name": "IntroToImperialism2023.pdf",
@@ -1050,7 +1050,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/mlrh/IntroToImperialism2023.pdf",
         "size": 343080,
-        "mtimeMs": 1795977550573.222
+        "commitTime": 1795976566
       },
       {
         "name": "IntroToInternationalism2023.pdf",
@@ -1059,7 +1059,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/mlrh/IntroToInternationalism2023.pdf",
         "size": 320125,
-        "mtimeMs": 1795977550575.222
+        "commitTime": 1795976566
       },
       {
         "name": "OnLiteratureMusicAndPhilosophy2022.pdf",
@@ -1068,7 +1068,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/mlrh/OnLiteratureMusicAndPhilosophy2022.pdf",
         "size": 619924,
-        "mtimeMs": 1795977550577.222
+        "commitTime": 1795976566
       },
       {
         "name": "RightofNationstoSelfDetermination2022.pdf",
@@ -1077,7 +1077,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/mlrh/RightofNationstoSelfDetermination2022.pdf",
         "size": 552245,
-        "mtimeMs": 1795977550579.2217
+        "commitTime": 1795976566
       },
       {
         "name": "Stage 1 MLRH Curriculum.pdf",
@@ -1086,7 +1086,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/mlrh/Stage 1 MLRH Curriculum.pdf",
         "size": 1389993,
-        "mtimeMs": 1795977550584.2217
+        "commitTime": 1795976566
       },
       {
         "name": "TheNegroNation2022.pdf",
@@ -1095,7 +1095,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/mlrh/TheNegroNation2022.pdf",
         "size": 380330,
-        "mtimeMs": 1795977550586.2217
+        "commitTime": 1795976566
       }
     ],
     "partyism": [
@@ -1106,7 +1106,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/partyism/1.-COMMENT-FAIRE-E2.pdf",
         "size": 1441085,
-        "mtimeMs": 1795977550590.2217
+        "commitTime": 1795976566
       },
       {
         "name": "Democratic-Socialists-of-America_-Policy-Advocacy-and-Narrative-Convergence-with-Hostile-Foreign-States.pdf",
@@ -1115,7 +1115,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/partyism/Democratic-Socialists-of-America_-Policy-Advocacy-and-Narrative-Convergence-with-Hostile-Foreign-States.pdf",
         "size": 11962585,
-        "mtimeMs": 1795977550612.2214
+        "commitTime": 1795976566
       },
       {
         "name": "Fight the Constitution_ For a Democratic Socialist Republic -- Marxist Unity Group; Donald Parkinson -- PS, 2023 -- Cosmonaut, Inc_ -- isbn13 9781953273079 -- a91d071b0da18482410f9842859d6d9c -- .pdf",
@@ -1124,7 +1124,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/partyism/Fight the Constitution_ For a Democratic Socialist Republic -- Marxist Unity Group; Donald Parkinson -- PS, 2023 -- Cosmonaut, Inc_ -- isbn13 9781953273079 -- a91d071b0da18482410f9842859d6d9c -- .pdf",
         "size": 1994491,
-        "mtimeMs": 1795977550620.2214
+        "commitTime": 1795976566
       },
       {
         "name": "MUG Reader 5.pdf",
@@ -1133,7 +1133,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/partyism/MUG Reader 5.pdf",
         "size": 5608686,
-        "mtimeMs": 1795977550640.2212
+        "commitTime": 1795976566
       },
       {
         "name": "State of DSA 2024-2025.pdf",
@@ -1142,7 +1142,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/partyism/State of DSA 2024-2025.pdf",
         "size": 2927084,
-        "mtimeMs": 1795977550652.2212
+        "commitTime": 1795976566
       },
       {
         "name": "rfs-pamphlet-reprint-02.pdf",
@@ -1151,7 +1151,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/partyism/rfs-pamphlet-reprint-02.pdf",
         "size": 12240594,
-        "mtimeMs": 1795977550692.221
+        "commitTime": 1795976566
       }
     ],
     "tito": [
@@ -1162,7 +1162,7 @@ window.SITE_INDEX = {
         "type": "pdf",
         "path": "library/tito/SelectedWorksOfJosipBrozTito2024.pdf",
         "size": 803556,
-        "mtimeMs": 1795977550695.221
+        "commitTime": 1795976566
       }
     ],
     "vietnam": []
