@@ -10,14 +10,6 @@ window.SITE_INDEX = {
         "path": "Archive/countrydata/1977-17-cpk_anniversry.pdf"
       },
       {
-        "name": "2024-program-a51b2b90421960a720072cc1731dfac0.pdf",
-        "title": "ACP Program",
-        "excerpt": "ADOPTED OCTOBER 12, 2024 CANCELLATION OF ALL DEBTS. The Communist Party stands for freeing the American people of all private and public debt through the enactment of a Debt Jubilee. ABOLITION OF THE FEDERAL RESERVE, ESTABLISHMENT OF A PEOP",
-        "thumbnail": "thumbnails/Archive_countrydata_2024-program-a51b2b90421960a720072cc1731dfac0.png",
-        "type": "pdf",
-        "path": "Archive/countrydata/2024-program-a51b2b90421960a720072cc1731dfac0.pdf"
-      },
-      {
         "name": "2026-July-September-Liberation-International.pdf",
         "title": "LI-new",
         "excerpt": "Hors de Combat killings under Marcos Jr. | page 8 Tribute to martyrs of Abra and Mindoro | page 13 Armed struggle rages across the country | page 16",
