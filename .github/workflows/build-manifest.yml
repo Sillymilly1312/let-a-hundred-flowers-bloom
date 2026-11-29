@@ -197,11 +197,12 @@ jobs:
           };
 
           fs.writeFileSync("index.js", "window.SITE_INDEX = " + JSON.stringify(indexData, null, 2) + ";\n");
+          console.log("Generated index.js");
           EOF
           node /tmp/generate-index.js
 
       - name: Format new titles with LLM
-        if: env.GEMINI_API_KEY != ''
+        if: ${{ secrets.GEMINI_API_KEY != '' }}
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
@@ -230,10 +231,8 @@ jobs:
             }
           }
 
-          if (refs.length === 0) {
-            console.log("No untitled items to process.");
-            process.exit(0);
-          }
+          console.log(`Found ${refs.length} untitled items.`);
+          if (refs.length === 0) process.exit(0);
 
           const SYSTEM_PROMPT = `You clean document titles for a personal political/historical archive index.
           For each item, return a concise, descriptive title using its path, name, current title, and page-1 excerpt.
@@ -298,14 +297,14 @@ jobs:
                     target.llmTitled = true;
                   }
                 }
-              }
 
-              fs.writeFileSync(
-                "index.js",
-                "window.SITE_INDEX = " + JSON.stringify(indexData, null, 2) + ";\n"
-              );
+                fs.writeFileSync(
+                  "index.js",
+                  "window.SITE_INDEX = " + JSON.stringify(indexData, null, 2) + ";\n"
+                );
+              }
             } catch (err) {
-              console.warn("LLM title formatting skipped due to error:", err.message);
+              console.warn("LLM title formatting stopped early:", err.message);
             }
           })();
           EOF
