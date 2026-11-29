@@ -40,12 +40,16 @@ body {
   color: #B22222;
   text-shadow: 2px 2px 2px #555555;
   margin: 0;
+  line-height: 1.2;
 }
+
 .site-subtitle {
-  text-align: center;
-  color: #8B0000;
-  font-weight: bold;
-  margin: 5px 0 0 0;
+  display: inline;
+  font-size: 0.68em;
+  font-weight: inherit;
+  color: inherit;
+  text-shadow: inherit;
+  margin: 0;
 }
 .section-bar {
   color: #8B0000;
