@@ -3,11 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Reader - Retro Web 1.0 Layout</title>
+  <title>Reader</title>
   <link rel="stylesheet" href="style.css">
   <script src="layout.js" defer></script>
   <style>
-    /* Forces any leftover marxists.org tables, images, or blockquotes to stay inside your column */
     #doc-body * {
       max-width: 100% !important;
       box-sizing: border-box;
@@ -34,9 +33,6 @@
       <div id="shared-header"></div>
 
       <div class="section-bar" id="doc-section">Document</div>
-      <h2 class="article-title" id="doc-title">Loading...</h2>
-
-      <div class="divider">********************</div>
 
       <div id="doc-body"></div>
 
@@ -52,12 +48,9 @@
   <script>
     const params = new URLSearchParams(window.location.search);
     const filePath = params.get('path');
-    const docTitle = params.get('title') || 'Document';
     const docSection = params.get('section') || 'Archive';
 
-    document.title = docTitle;
     document.getElementById('doc-section').textContent = docSection;
-    document.getElementById('doc-title').textContent = docTitle;
 
     const backLink = document.getElementById('back-link');
     if (filePath && filePath.startsWith('Archive/')) {
@@ -68,22 +61,22 @@
       backLink.innerHTML = '&laquo; Back to Library';
     }
 
-    // Strips marxists.org headers, external stylesheets, and wide attributes automatically
     function cleanRawHtml(rawHtml) {
       const parser = new DOMParser();
       const doc = parser.parseFromString(rawHtml, 'text/html');
 
-      // Remove external stylesheets, scripts, and marxists.org top/bottom nav tables
+      if (doc.title && doc.title.trim()) {
+        document.title = doc.title.trim();
+      }
+
       doc.querySelectorAll('link[rel="stylesheet"], style, script, meta').forEach(el => el.remove());
 
-      // Remove common marxists.org header banners and footer navigation bars
       doc.querySelectorAll('img[src*="index.jpg"], img[src*="logo"], .title, .breadcrumb').forEach(el => {
         const parentTable = el.closest('table');
         if (parentTable) parentTable.remove();
         else el.remove();
       });
 
-      // Strip hardcoded width/margin attributes that force mobile zoom-out
       doc.body.querySelectorAll('[width], [style]').forEach(el => {
         el.removeAttribute('width');
         el.style.width = '';
@@ -102,7 +95,7 @@
     } else if (filePath.toLowerCase().endsWith('.pdf')) {
       bodyEl.innerHTML = `<iframe src="${filePath}" width="100%" height="650px" style="border: 1px solid #CCCCCC;"></iframe>`;
     } else {
-      fetch(filePath)
+      fetch(filePath + '?v=' + Date.now())
         .then(res => {
           if (!res.ok) throw new Error('Document not found');
           return res.text();
@@ -116,6 +109,5 @@
         });
     }
   </script>
-
 </body>
 </html>
