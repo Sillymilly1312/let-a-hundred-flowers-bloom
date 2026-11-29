@@ -199,6 +199,116 @@ jobs:
             fs.writeFileSync("index.js", "window.SITE_INDEX = " + JSON.stringify(indexData, null, 2) + ";\n");
           '
 
+      - name: Format new titles with LLM
+        if: env.GEMINI_API_KEY != ''
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const vm = require("vm");
+
+            const API_KEY = process.env.GEMINI_API_KEY;
+            const code = fs.readFileSync("index.js", "utf8");
+            const sandbox = { window: {} };
+            vm.runInNewContext(code, sandbox);
+            const indexData = sandbox.window.SITE_INDEX;
+
+            const refs = [];
+            for (const rootKey of Object.keys(indexData)) {
+              const rootVal = indexData[rootKey];
+              if (!rootVal || typeof rootVal !== "object") continue;
+              for (const subKey of Object.keys(rootVal)) {
+                const list = rootVal[subKey];
+                if (!Array.isArray(list)) continue;
+                for (const item of list) {
+                  if (item && typeof item.path === "string" && !item.llmTitled) {
+                    refs.push(item);
+                  }
+                }
+              }
+            }
+
+            if (refs.length === 0) {
+              console.log("No untitled items to process.");
+              process.exit(0);
+            }
+
+            const SYSTEM_PROMPT = `You clean document titles for a personal political/historical archive index.
+For each item, return a concise, descriptive title using its path, name, current title, and page-1 excerpt.
+Rules:
+- Format books/essays as "Title — Author (Year)" when author/year are evident; otherwise "Title — Author" or a clear descriptive title.
+- For numbered/hash/ambiguous files (like "02.pdf", "mpdf.pdf", or long hashes), use the excerpt and folder context to give a meaningful title.
+- If excerpt is empty and the filename is cryptic/scanned, use "[Folder] — Cleaned Name (No Text)".
+- Never invent facts not supported by the item\x27s path, name, title, or excerpt.`;
+
+            async function cleanBatch(batch) {
+              const payload = batch.map((item, i) => ({
+                id: i,
+                path: item.path,
+                name: item.name,
+                currentTitle: item.title || "",
+                excerpt: item.excerpt || ""
+              }));
+
+              const res = await fetch(
+                `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${API_KEY}`,
+                {
+                  method: "POST",
+                  headers: { "Content-Type": "application/json" },
+                  body: JSON.stringify({
+                    systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+                    contents: [{ role: "user", parts: [{ text: JSON.stringify(payload) }] }],
+                    generationConfig: {
+                      responseMimeType: "application/json",
+                      responseSchema: {
+                        type: "ARRAY",
+                        items: {
+                          type: "OBJECT",
+                          properties: {
+                            id: { type: "INTEGER" },
+                            title: { type: "STRING" }
+                          },
+                          required: ["id", "title"]
+                        }
+                      }
+                    }
+                  })
+                }
+              );
+
+              if (!res.ok) throw new Error(`API error ${res.status}: ${await res.text()}`);
+              const data = await res.json();
+              return JSON.parse(data.candidates?.[0]?.content?.parts?.[0]?.text || "[]");
+            }
+
+            (async () => {
+              try {
+                const BATCH_SIZE = 25;
+                for (let i = 0; i < refs.length; i += BATCH_SIZE) {
+                  const batch = refs.slice(i, i + BATCH_SIZE);
+                  console.log(`Formatting ${i + 1}-${Math.min(i + batch.length, refs.length)} of ${refs.length}...`);
+                  const cleaned = await cleanBatch(batch);
+
+                  for (const row of cleaned) {
+                    const target = batch[row.id];
+                    if (target && typeof row.title === "string" && row.title.trim()) {
+                      target.title = row.title.trim();
+                      target.llmTitled = true;
+                    }
+                  }
+                }
+
+                fs.writeFileSync(
+                  "index.js",
+                  "window.SITE_INDEX = " + JSON.stringify(indexData, null, 2) + ";\n"
+                );
+              } catch (err) {
+                console.warn("LLM title formatting skipped due to error:", err.message);
+              }
+            })();
+          '
+
       - name: Commit index.js
         run: |
           git config user.name "github-actions[bot]"
