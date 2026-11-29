@@ -2,7 +2,7 @@ name: Build Site Index
 on:
   push:
     branches: [ main ]
-    paths-ignore: [ 'index.js', 'compiled/**' ]
+    paths-ignore: [ 'index.js' ]
   workflow_dispatch:
 
 permissions:
@@ -13,13 +13,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Generate site index and text scripts
+      - name: Generate index.js
         run: |
           node -e '
             const fs = require("fs");
             const path = require("path");
-
-            fs.rmSync("compiled", { recursive: true, force: true });
 
             function scanRoot(rootDir) {
               if (!fs.existsSync(rootDir)) return {};
@@ -30,22 +28,10 @@ jobs:
                 result[sub.name] = [];
                 for (const file of fs.readdirSync(subPath, { withFileTypes: true })) {
                   if (!file.isFile()) continue;
-                  if (file.name.endsWith(".html")) {
-                    const relPath = `${rootDir}/${sub.name}/${file.name}`;
-                    const outJs = path.join("compiled", `${relPath}.js`);
-                    fs.mkdirSync(path.dirname(outJs), { recursive: true });
-                    const html = fs.readFileSync(path.join(subPath, file.name), "utf8");
-                    fs.writeFileSync(outJs, `window.LOADED_DOC = ${JSON.stringify(html)};\n`);
-
+                  if (file.name.endsWith(".html") || file.name.endsWith(".pdf")) {
                     result[sub.name].push({
                       name: file.name,
-                      type: "html",
-                      path: relPath
-                    });
-                  } else if (file.name.endsWith(".pdf")) {
-                    result[sub.name].push({
-                      name: file.name,
-                      type: "pdf",
+                      type: file.name.endsWith(".pdf") ? "pdf" : "html",
                       path: `${rootDir}/${sub.name}/${file.name}`
                     });
                   }
@@ -61,13 +47,13 @@ jobs:
 
             fs.writeFileSync("index.js", "window.SITE_INDEX = " + JSON.stringify(indexData) + ";\n");
           '
-      - name: Commit generated files
+      - name: Commit index.js
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@://github.com"
-          git add index.js compiled
+          git add index.js
           if ! git diff --staged --quiet; then
             git commit -m "Update site index"
             git push origin main
+       
           fi
-          
