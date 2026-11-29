@@ -1,0 +1,1 @@
+window.SITE_INDEX = {"Archive":{"countrydata":[],"short":[],"theory":[]},"library":{"Bordiga":[],"Guerilla":[],"Juche":[],"Lenin":[],"Mao":[],"Marx-Engels":[{"name":"on_authority.html","type":"html","path":"library/Marx-Engels/on_authority.html"}],"Stalin":[],"USU":[]}};
