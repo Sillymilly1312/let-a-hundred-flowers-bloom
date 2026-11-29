@@ -25,14 +25,52 @@
       margin-left: 15px !important;
       margin-right: 15px !important;
     }
+    /* Retro Progress Status Bar */
+    .progress-bar-box {
+      background-color: #F4F4F4;
+      border: 1px solid #CCCCCC;
+      padding: 6px 10px;
+      margin-bottom: 15px;
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      color: #333333;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .progress-actions button {
+      background-color: #E6E6E6;
+      border: 1px solid #BBBBBB;
+      color: #2B547E;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 2px 6px;
+      cursor: pointer;
+      margin-left: 4px;
+    }
+    .progress-actions button:hover {
+      background-color: #D8D8D8;
+    }
   </style>
 </head>
-<body>
+<body class="reader-page">
   <div class="container">
     <div class="main-column">
       <div id="shared-header"></div>
 
       <div class="section-bar" id="doc-section">Document</div>
+
+      <!-- Sticky Reading Progress Tracker -->
+      <div class="progress-bar-box" id="progress-box" style="display: none;">
+        <span id="progress-text">Progress: 0% (Auto-saved)</span>
+        <div class="progress-actions">
+          <button type="button" id="btn-top">Top</button>
+          <button type="button" id="btn-reset">Reset</button>
+        </div>
+      </div>
 
       <div id="doc-body"></div>
 
@@ -88,6 +126,54 @@
       return doc.body.innerHTML;
     }
 
+    // Automatic Reading Progress Saver (Saved per document path in localStorage)
+    function initReadingProgress(docKey) {
+      const storageKey = 'read_progress_' + docKey;
+      const progressBox = document.getElementById('progress-box');
+      const progressText = document.getElementById('progress-text');
+      progressBox.style.display = 'flex';
+
+      // Restore previous scroll position if saved
+      const savedData = localStorage.getItem(storageKey);
+      if (savedData) {
+        try {
+          const { scrollY, percent } = JSON.parse(savedData);
+          if (scrollY > 50) {
+            setTimeout(() => {
+              window.scrollTo({ top: scrollY, behavior: 'smooth' });
+              progressText.textContent = `Resumed at ${percent}% (Auto-saved)`;
+            }, 150);
+          }
+        } catch (e) {}
+      }
+
+      // Save scroll position automatically as you read
+      let saveTimeout;
+      window.addEventListener('scroll', () => {
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const percent = docHeight > 0 ? Math.min(100, Math.max(0, Math.round((window.scrollY / docHeight) * 100))) : 0;
+        progressText.textContent = `Progress: ${percent}% (Auto-saved)`;
+
+        clearTimeout(saveTimeout);
+        saveTimeout = setTimeout(() => {
+          localStorage.setItem(storageKey, JSON.stringify({
+            scrollY: window.scrollY,
+            percent: percent
+          }));
+        }, 250);
+      });
+
+      document.getElementById('btn-top').addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('btn-reset').addEventListener('click', () => {
+        localStorage.removeItem(storageKey);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        progressText.textContent = 'Progress: 0% (Reset)';
+      });
+    }
+
     const bodyEl = document.getElementById('doc-body');
 
     if (!filePath) {
@@ -102,6 +188,7 @@
         })
         .then(html => {
           bodyEl.innerHTML = cleanRawHtml(html);
+          initReadingProgress(filePath);
         })
         .catch(err => {
           console.error(err);
