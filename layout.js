@@ -45,7 +45,7 @@ function loadSharedLayout() {
         <li><a href="contact-us.html">Contact Us</a></li>
       </ul>
 
-      <a href="https://www.marxists.org" class="badge"><img src="Icon1.png" alt="Marxists Internet Archive"></a>
+      <a href="https://www.marxists.org" class="badge"><img src="Icon1.png" alt="Marxists.org"></a>
       <a href="https://libcom.org" class="badge"><img src="icon2.png" alt="Libcom.org"></a>
     `;
   }
