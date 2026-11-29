@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Library - Retro Web 1.0 Layout</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="layout.js" defer></script>
+  <!-- Bypasses Neocities CSP using a standard script tag -->
+  <script src="https://jsdelivr.net"></script>
+</head>
+<body>
+  <div class="container">
+    <div class="main-column">
+      <div id="shared-header"></div>
+
+      <div class="section-bar">Reference Library</div>
+      <h2 class="article-title">Collected Texts, Theory &amp; PDFs</h2>
+      <p>Full texts and PDFs hosted directly in the library repository.</p>
+
+      <div class="divider">********************</div>
+
+      <div id="dynamic-library"></div>
+    </div>
+
+    <div class="sidebar" id="shared-sidebar"></div>
+  </div>
+
+  <script>
+    const TARGET_FOLDER = 'library'; // Change to 'Archive' on archive.html
+
+    const SECTION_LABELS = {
+      'Marx-Engels': 'Karl Marx & Friedrich Engels',
+      'USU': 'USU',
+      'Guerilla': 'Guerrilla Warfare',
+      'theory': 'Theory',
+      'short': 'Short Articles',
+      'countrydata': 'Country Data'
+    };
+
+    function formatTitle(filename) {
+      return filename
+        .replace(/\.[^/.]+$/, '')
+        .replace(/[-_]+/g, ' ')
+        .replace(/\b\w/g, char => char.toUpperCase());
+    }
+
+    const container = document.getElementById('dynamic-library');
+    const data = window.SITE_MANIFEST && window.SITE_MANIFEST[TARGET_FOLDER];
+
+    if (!data) {
+      container.innerHTML = '<p style="color:#8B0000;">Manifest not loaded yet. Make sure GitHub Actions generated manifest.js.</p>';
+    } else {
+      Object.entries(data).forEach(([folderName, files]) => {
+        const displaySection = SECTION_LABELS[folderName] || formatTitle(folderName);
+
+        const heading = document.createElement('h3');
+        heading.className = 'archive-heading';
+        heading.textContent = displaySection;
+        container.appendChild(heading);
+
+        if (files.length === 0) {
+          const emptyMsg = document.createElement('p');
+          emptyMsg.style.color = '#777777';
+          emptyMsg.style.fontSize = '12px';
+          emptyMsg.textContent = '(No files uploaded yet)';
+          container.appendChild(emptyMsg);
+        } else {
+          files.forEach(file => {
+            const p = document.createElement('p');
+            p.className = 'archive-entry';
+            p.textContent = '- ';
+
+            const a = document.createElement('a');
+            const cleanTitle = formatTitle(file.name);
+            a.href = `reader.html?path=${encodeURIComponent(file.path)}&title=${encodeURIComponent(cleanTitle)}&section=${encodeURIComponent(displaySection)}`;
+            a.textContent = cleanTitle;
+
+            p.appendChild(a);
+            container.appendChild(p);
+          });
+        }
+      });
+    }
+  </script>
+</body>
+</html>

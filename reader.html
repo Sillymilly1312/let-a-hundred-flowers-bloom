@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Reader - Retro Web 1.0 Layout</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="layout.js" defer></script>
+  <script src="https://jsdelivr.net"></script>
+</head>
+<body>
+  <div class="container">
+    <div class="main-column">
+      <div id="shared-header"></div>
+
+      <div class="section-bar" id="doc-section">Document</div>
+      <h2 class="article-title" id="doc-title">Loading...</h2>
+
+      <div class="divider">********************</div>
+
+      <div id="doc-body"></div>
+
+      <div class="divider">********************</div>
+      <p style="text-align: center;">
+        <a id="back-link" href="library.html" style="color: #2B547E; font-weight: bold;">&laquo; Back</a>
+      </p>
+    </div>
+
+    <div class="sidebar" id="shared-sidebar"></div>
+  </div>
+
+  <script>
+    const CDN_BASE = 'https://jsdelivr.net';
+
+    const params = new URLSearchParams(window.location.search);
+    const filePath = params.get('path');
+    const docTitle = params.get('title') || 'Document';
+    const docSection = params.get('section') || 'Archive';
+
+    document.title = docTitle;
+    document.getElementById('doc-section').textContent = docSection;
+    document.getElementById('doc-title').textContent = docTitle;
+
+    const backLink = document.getElementById('back-link');
+    if (filePath && filePath.startsWith('Archive/')) {
+      backLink.href = 'archive.html';
+      backLink.innerHTML = '&laquo; Back to Archive';
+    } else {
+      backLink.href = 'library.html';
+      backLink.innerHTML = '&laquo; Back to Library';
+    }
+
+    const bodyEl = document.getElementById('doc-body');
+
+    // Find the matching file inside window.SITE_MANIFEST
+    let foundFile = null;
+    if (window.SITE_MANIFEST && filePath) {
+      for (const root of Object.values(window.SITE_MANIFEST)) {
+        for (const files of Object.values(root)) {
+          const match = files.find(f => f.path === filePath);
+          if (match) {
+            foundFile = match;
+            break;
+          }
+        }
+      }
+    }
+
+    if (!foundFile) {
+      bodyEl.innerHTML = '<p>Document not found.</p>';
+    } else if (foundFile.type === 'pdf') {
+      // Embed PDF using Google Docs Viewer or direct CDN iframe
+      bodyEl.innerHTML = `<iframe src="${CDN_BASE + foundFile.path}" width="100%" height="650px" style="border: 1px solid #CCCCCC;"></iframe>`;
+    } else {
+      bodyEl.innerHTML = foundFile.content;
+    }
+  </script>
+</body>
+</html>
