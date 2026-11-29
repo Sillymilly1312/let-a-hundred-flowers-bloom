@@ -1,0 +1,279 @@
+name: Build APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 8.9
+      - name: Write project files
+        run: |
+          mkdir -p app/src/main/java/com/example/codeeditor
+          cat > settings.gradle.kts <<'EOF_FILE'
+          pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+          dependencyResolutionManagement { repositories { google(); mavenCentral() } }
+          rootProject.name = "RepoEditor"
+          include(":app")
+          EOF_FILE
+          cat > build.gradle.kts <<'EOF_FILE'
+          plugins {
+              id("com.android.application") version "8.5.2" apply false
+              id("org.jetbrains.kotlin.android") version "1.9.24" apply false
+          }
+          EOF_FILE
+          cat > gradle.properties <<'EOF_FILE'
+          android.useAndroidX=true
+          EOF_FILE
+          cat > app/build.gradle.kts <<'EOF_FILE'
+          plugins { id("com.android.application"); id("org.jetbrains.kotlin.android") }
+          android {
+              namespace = "com.example.codeeditor"
+              compileSdk = 34
+              defaultConfig { applicationId = "com.example.codeeditor"; minSdk = 26; targetSdk = 34; versionCode = 1; versionName = "1.0" }
+              compileOptions { sourceCompatibility = JavaVersion.VERSION_17; targetCompatibility = JavaVersion.VERSION_17 }
+              kotlinOptions { jvmTarget = "17" }
+          }
+          dependencies {
+              implementation("androidx.appcompat:appcompat:1.7.0")
+              implementation("com.squareup.okhttp3:okhttp:4.12.0")
+          }
+          EOF_FILE
+          cat > app/src/main/AndroidManifest.xml <<'EOF_FILE'
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+              <uses-permission android:name="android.permission.INTERNET" />
+              <application android:label="Repo Editor" android:theme="@style/Theme.AppCompat.DayNight">
+                  <activity android:name=".MainActivity" android:exported="true" android:windowSoftInputMode="adjustResize">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>
+          EOF_FILE
+          cat > app/src/main/java/com/example/codeeditor/MainActivity.kt <<'EOF_FILE'
+          package com.example.codeeditor
+
+          import android.graphics.Typeface
+          import android.net.Uri
+          import android.os.Bundle
+          import android.text.InputType
+          import android.util.Base64
+          import android.view.Gravity
+          import android.widget.*
+          import androidx.appcompat.app.AlertDialog
+          import androidx.appcompat.app.AppCompatActivity
+          import okhttp3.MediaType.Companion.toMediaType
+          import okhttp3.OkHttpClient
+          import okhttp3.Request
+          import okhttp3.RequestBody.Companion.toRequestBody
+          import org.json.JSONArray
+          import org.json.JSONObject
+
+          class MainActivity : AppCompatActivity() {
+              private val http = OkHttpClient()
+              private val prefs by lazy { getSharedPreferences("cfg", MODE_PRIVATE) }
+              private fun pref(k: String) = prefs.getString(k, "") ?: ""
+              private var cur = ""
+              private var openPath = ""
+              private var openSha: String? = null
+              private var inEditor = false
+              private lateinit var status: TextView
+              private lateinit var list: LinearLayout
+              private lateinit var pathLabel: TextView
+              private lateinit var editor: EditText
+              private val textExt = setOf("html", "htm", "js", "css", "json", "txt", "md", "xml", "svg", "yml", "yaml", "ts", "csv")
+
+              override fun onCreate(b: Bundle?) {
+                  super.onCreate(b)
+                  cur = pref("cur")
+                  showBrowser()
+                  if (pref("token").isNotEmpty() && pref("repo").isNotEmpty()) load()
+              }
+
+              @Deprecated("Deprecated in Java")
+              override fun onBackPressed() {
+                  if (inEditor) { showBrowser(); load() } else super.onBackPressed()
+              }
+
+              private fun say(s: String) = runOnUiThread { status.text = s }
+              private fun branch() = pref("branch").ifEmpty { "main" }
+              private fun api(p: String) = "https://api.github.com/repos/${pref("repo")}/contents" +
+                  if (p.isEmpty()) "" else "/" + p.split("/").joinToString("/") { Uri.encode(it) }
+              private fun req(u: String) = Request.Builder().url(u)
+                  .header("Authorization", "Bearer ${pref("token")}")
+                  .header("Accept", "application/vnd.github+json")
+
+              private fun showBrowser() {
+                  inEditor = false
+                  val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(40, 60, 40, 40) }
+                  val fields = HashMap<String, EditText>()
+                  fun field(hint: String, key: String, pw: Boolean = false) {
+                      val e = EditText(this).apply { this.hint = hint; setText(pref(key)) }
+                      if (pw) e.inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+                      fields[key] = e; col.addView(e)
+                  }
+                  fun button(t: String, f: () -> Unit) = col.addView(Button(this).apply { text = t; setOnClickListener { f() } })
+                  field("GitHub token (repo scope)", "token", true)
+                  field("owner/repo", "repo")
+                  field("Branch (e.g. main)", "branch")
+                  button("Load / refresh") {
+                      fields.forEach { (k, v) -> prefs.edit().putString(k, v.text.toString().trim()).apply() }
+                      load()
+                  }
+                  pathLabel = TextView(this).apply { textSize = 16f; setPadding(0, 20, 0, 10); text = "/$cur" }
+                  col.addView(pathLabel)
+                  button("⬆ Up one level") { cur = cur.substringBeforeLast('/', ""); load() }
+                  list = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+                  col.addView(list)
+                  button("＋ New file (name may include folders)") { newFile() }
+                  status = TextView(this); col.addView(status)
+                  setContentView(ScrollView(this).apply { addView(col) })
+              }
+
+              private fun load() {
+                  prefs.edit().putString("cur", cur).apply()
+                  say("Loading…")
+                  Thread {
+                      try {
+                          val r = http.newCall(req("${api(cur)}?ref=${branch()}").build()).execute()
+                          val body = r.body!!.string()
+                          val items = if (r.code == 404) emptyList() else {
+                              if (!r.isSuccessful) throw RuntimeException("GitHub ${r.code}")
+                              val a = JSONArray(body)
+                              (0 until a.length()).map { a.getJSONObject(it) }
+                                  .sortedWith(compareBy<JSONObject>({ it.getString("type") != "dir" }, { it.getString("name").lowercase() }))
+                          }
+                          runOnUiThread {
+                              pathLabel.text = "/$cur"
+                              list.removeAllViews()
+                              items.forEach { o ->
+                                  val n = o.getString("name")
+                                  val dir = o.getString("type") == "dir"
+                                  val full = if (cur.isEmpty()) n else "$cur/$n"
+                                  list.addView(Button(this).apply {
+                                      text = (if (dir) "📁 " else "📄 ") + n
+                                      setOnClickListener { if (dir) { cur = full; load() } else openFile(full) }
+                                  })
+                              }
+                          }
+                          say(if (items.isEmpty()) "Empty folder." else "")
+                      } catch (e: Exception) { say("Error: ${e.message}") }
+                  }.start()
+              }
+
+              private fun openFile(path: String) {
+                  if (path.substringAfterLast('.', "").lowercase() !in textExt) { say("Not a supported text file."); return }
+                  say("Opening…")
+                  Thread {
+                      try {
+                          val r = http.newCall(req("${api(path)}?ref=${branch()}").build()).execute()
+                          val o = JSONObject(r.body!!.string())
+                          if (!r.isSuccessful) throw RuntimeException("GitHub ${r.code}")
+                          val txt = String(Base64.decode(o.getString("content"), Base64.DEFAULT), Charsets.UTF_8)
+                          val sha = o.getString("sha")
+                          runOnUiThread { showEditor(path, txt, sha) }
+                      } catch (e: Exception) { say("Error: ${e.message}") }
+                  }.start()
+              }
+
+              private fun showEditor(path: String, content: String, sha: String?) {
+                  inEditor = true; openPath = path; openSha = sha
+                  val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(16, 40, 16, 16) }
+                  val bar = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+                  fun btn(t: String, f: () -> Unit) = bar.addView(
+                      Button(this).apply { text = t; setOnClickListener { f() } },
+                      LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+                  btn("← Files") { showBrowser(); load() }
+                  btn("Save") { save() }
+                  btn("Find") { findReplace() }
+                  root.addView(bar)
+                  root.addView(TextView(this).apply { text = path })
+                  editor = EditText(this).apply {
+                      typeface = Typeface.MONOSPACE; textSize = 13f
+                      gravity = Gravity.TOP or Gravity.START
+                      inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_MULTI_LINE or InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+                      setHorizontallyScrolling(true)
+                      setText(content)
+                  }
+                  root.addView(editor, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
+                  status = TextView(this); root.addView(status)
+                  setContentView(root)
+              }
+
+              private fun save() {
+                  val input = EditText(this).apply { setText("Update $openPath") }
+                  AlertDialog.Builder(this).setTitle("Commit message").setView(input)
+                      .setPositiveButton("Commit") { _, _ ->
+                          val txt = editor.text.toString()
+                          val msg = input.text.toString().ifBlank { "Update $openPath" }
+                          say("Saving…")
+                          Thread {
+                              try { openSha = put(openPath, txt.toByteArray(Charsets.UTF_8), msg, openSha); say("Committed ✔ $openPath") }
+                              catch (e: Exception) { say("Error: ${e.message}") }
+                          }.start()
+                      }.setNegativeButton("Cancel", null).show()
+              }
+
+              private fun put(path: String, bytes: ByteArray, msg: String, sha: String?): String {
+                  val j = JSONObject().put("message", msg).put("branch", branch())
+                      .put("content", Base64.encodeToString(bytes, Base64.NO_WRAP))
+                  if (sha != null) j.put("sha", sha)
+                  val r = http.newCall(req(api(path)).put(j.toString().toRequestBody("application/json".toMediaType())).build()).execute()
+                  val body = r.body!!.string()
+                  if (!r.isSuccessful) throw RuntimeException("GitHub ${r.code}: ${body.take(200)}")
+                  return JSONObject(body).getJSONObject("content").getString("sha")
+              }
+
+              private fun findReplace() {
+                  val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(40, 20, 40, 0) }
+                  val f = EditText(this).apply { hint = "Find" }
+                  val rep = EditText(this).apply { hint = "Replace with" }
+                  box.addView(f); box.addView(rep)
+                  AlertDialog.Builder(this).setTitle("Find / replace").setView(box)
+                      .setPositiveButton("Replace all") { _, _ ->
+                          val q = f.text.toString()
+                          if (q.isNotEmpty()) editor.setText(editor.text.toString().replace(q, rep.text.toString()))
+                      }
+                      .setNeutralButton("Find next") { _, _ ->
+                          val q = f.text.toString(); val t = editor.text.toString()
+                          var i = t.indexOf(q, editor.selectionEnd); if (i < 0) i = t.indexOf(q)
+                          if (q.isNotEmpty() && i >= 0) { editor.requestFocus(); editor.setSelection(i, i + q.length) } else say("Not found")
+                      }
+                      .setNegativeButton("Close", null).show()
+              }
+
+              private fun newFile() {
+                  val input = EditText(this).apply { hint = "e.g. index.html or css/site.css" }
+                  AlertDialog.Builder(this).setTitle("New file in /$cur").setView(input)
+                      .setPositiveButton("Create") { _, _ ->
+                          val n = input.text.toString().trim().replace(Regex("[^A-Za-z0-9._/-]+"), "-").trim('/')
+                          if (n.isNotEmpty()) showEditor(if (cur.isEmpty()) n else "$cur/$n", "", null)
+                      }.setNegativeButton("Cancel", null).show()
+              }
+          }
+          EOF_FILE
+      - name: Build
+        run: gradle assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: RepoEditor-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+      - name: Publish APK to Releases
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release create "v${{ github.run_number }}" app/build/outputs/apk/debug/app-debug.apk --target ${{ github.sha }} --title "Repo Editor build ${{ github.run_number }}" --notes "Debug APK"
+        
