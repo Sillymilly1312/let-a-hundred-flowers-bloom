@@ -9,7 +9,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 17
@@ -226,10 +226,14 @@ jobs:
           EOF_FILE
       - name: Build
         run: gradle assembleDebug --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PageSaver-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
       - name: Publish APK to Releases
+        continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: |
-          gh release create "v${{ github.run_number }}" app/build/outputs/apk/debug/app-debug.apk --target ${{ github.sha }}w --title "PageSaver build ${{ github.run_number }}" --notes "Debug APK"
-          
+        run: gh release create "v${{ github.run_number }}" app/build/outputs/apk/debug/app-debug.apk --target ${{ github.sha }} --title "PageSaver build ${{ github.run_number }}" --notes "Debug APK"
+        
