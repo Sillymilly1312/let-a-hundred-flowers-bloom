@@ -2,11 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Library - Retro Web 1.0 Layout</title>
   <link rel="stylesheet" href="style.css">
   <script src="layout.js" defer></script>
-  <!-- Relative path loads instantaneously on GitHub Pages -->
-  <script src="index.js"></script>
 </head>
 <body>
   <div class="container">
@@ -15,7 +14,7 @@
 
       <div class="section-bar">Reference Library</div>
       <h2 class="article-title">Collected Texts, Theory &amp; PDFs</h2>
-      <p>Full texts and PDFs organized by author and topic.</p>
+      <p>Full texts and PDFs organized by author and subject.</p>
 
       <div class="divider">********************</div>
 
@@ -28,28 +27,30 @@
   <script>
     const TARGET_FOLDER = 'library';
 
-    // Optional custom display names; any new author folder auto-formats dashes/underscores into spaces
-    const SECTION_LABELS = {
+    // Map actual GitHub folder names (left) to custom category titles on your site (right)
+    const CATEGORY_NAMES = {
+      'Lenin': 'Vladimir Ilyich Lenin',
+      'Stalin': 'Joseph Stalin',
+      'Mao': 'Mao Zedong',
+      'Bordiga': 'Amadeo Bordiga',
       'Marx-Engels': 'Karl Marx & Friedrich Engels',
-      'USU': 'USU',
-      'Guerilla': 'Guerrilla Warfare'
+      'Juche': 'Juche & Korean Works',
+      'USU': 'USU Archive',
+      'Guerilla': 'Guerrilla Warfare & Strategy'
     };
 
-    function formatTitle(name) {
-      return name
-        .replace(/\.[^/.]+$/, '')
-        .replace(/[-_]+/g, ' ')
-        .replace(/\b\w/g, char => char.toUpperCase());
-    }
+    function renderLibrary() {
+      const container = document.getElementById('dynamic-library');
+      const data = window.SITE_INDEX && window.SITE_INDEX[TARGET_FOLDER];
 
-    const container = document.getElementById('dynamic-library');
-    const data = window.SITE_INDEX && window.SITE_INDEX[TARGET_FOLDER];
+      if (!data) {
+        container.innerHTML = '<p style="color:#8B0000;">Index not loaded yet.</p>';
+        return;
+      }
 
-    if (!data) {
-      container.innerHTML = '<p style="color:#8B0000;">Index not loaded yet. Make sure index.js is in your root folder.</p>';
-    } else {
+      container.innerHTML = '';
       Object.entries(data).forEach(([folderName, files]) => {
-        const displaySection = SECTION_LABELS[folderName] || formatTitle(folderName);
+        const displaySection = CATEGORY_NAMES[folderName] || folderName;
 
         const heading = document.createElement('h3');
         heading.className = 'archive-heading';
@@ -69,9 +70,10 @@
             p.textContent = '- ';
 
             const a = document.createElement('a');
-            const cleanTitle = formatTitle(file.name);
-            a.href = `reader.html?path=${encodeURIComponent(file.path)}&title=${encodeURIComponent(cleanTitle)}&section=${encodeURIComponent(displaySection)}`;
-            a.textContent = cleanTitle;
+            // Uses the real document title extracted from the HTML instead of the filename
+            const displayTitle = file.title || file.name;
+            a.href = `reader.html?path=${encodeURIComponent(file.path)}&section=${encodeURIComponent(displaySection)}`;
+            a.textContent = displayTitle;
 
             p.appendChild(a);
             container.appendChild(p);
@@ -79,7 +81,11 @@
         }
       });
     }
+
+    const idxScript = document.createElement('script');
+    idxScript.src = 'index.js?v=' + Date.now();
+    idxScript.onload = renderLibrary;
+    document.body.appendChild(idxScript);
   </script>
-</
-  body>
+</body>
 </html>
