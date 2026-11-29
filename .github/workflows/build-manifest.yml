@@ -308,7 +308,7 @@ Rules:
               }
             })();
           '
-// no
+          
       - name: Commit index.js
         run: |
           git config user.name "github-actions[bot]"
