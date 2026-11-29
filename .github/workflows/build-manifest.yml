@@ -32,283 +32,285 @@ jobs:
 
       - name: Generate index.js with caching and no thumbnails
         run: |
-          node -e '
-            const fs = require("fs");
-            const path = require("path");
-            const vm = require("vm");
-            const { execFileSync } = require("child_process");
+          cat << 'EOF' > /tmp/generate-index.js
+          const fs = require("fs");
+          const path = require("path");
+          const vm = require("vm");
+          const { execFileSync } = require("child_process");
 
-            function loadExistingByPath(indexPath) {
-              const map = new Map();
-              if (!fs.existsSync(indexPath)) return map;
-              try {
-                const code = fs.readFileSync(indexPath, "utf8");
-                const sandbox = { window: {} };
-                vm.runInNewContext(code, sandbox);
-                const prev = sandbox.window.SITE_INDEX;
-                if (!prev || typeof prev !== "object") return map;
+          function loadExistingByPath(indexPath) {
+            const map = new Map();
+            if (!fs.existsSync(indexPath)) return map;
+            try {
+              const code = fs.readFileSync(indexPath, "utf8");
+              const sandbox = { window: {} };
+              vm.runInNewContext(code, sandbox);
+              const prev = sandbox.window.SITE_INDEX;
+              if (!prev || typeof prev !== "object") return map;
 
-                for (const rootKey of Object.keys(prev)) {
-                  const rootVal = prev[rootKey];
-                  if (!rootVal || typeof rootVal !== "object") continue;
-                  for (const subKey of Object.keys(rootVal)) {
-                    const list = rootVal[subKey];
-                    if (!Array.isArray(list)) continue;
-                    for (const item of list) {
-                      if (item && typeof item.path === "string") {
-                        map.set(item.path, item);
-                      }
+              for (const rootKey of Object.keys(prev)) {
+                const rootVal = prev[rootKey];
+                if (!rootVal || typeof rootVal !== "object") continue;
+                for (const subKey of Object.keys(rootVal)) {
+                  const list = rootVal[subKey];
+                  if (!Array.isArray(list)) continue;
+                  for (const item of list) {
+                    if (item && typeof item.path === "string") {
+                      map.set(item.path, item);
                     }
                   }
                 }
-              } catch (_) {}
-              return map;
-            }
-
-            function getGitCommitTime(relPath) {
-              try {
-                const out = execFileSync("git", ["log", "-1", "--format=%ct", "--", relPath], {
-                  encoding: "utf8",
-                  stdio: ["ignore", "pipe", "ignore"]
-                }).trim();
-                return out ? Number(out) : 0;
-              } catch (_) {
-                return 0;
               }
+            } catch (_) {}
+            return map;
+          }
+
+          function getGitCommitTime(relPath) {
+            try {
+              const out = execFileSync("git", ["log", "-1", "--format=%ct", "--", relPath], {
+                encoding: "utf8",
+                stdio: ["ignore", "pipe", "ignore"]
+              }).trim();
+              return out ? Number(out) : 0;
+            } catch (_) {
+              return 0;
             }
+          }
 
-            const existingByPath = loadExistingByPath("index.js");
+          const existingByPath = loadExistingByPath("index.js");
 
-            function cleanFilename(name) {
-              return name
-                .replace(/\.[^/.]+$/, "")
-                .replace(/[-_+]+/g, " ")
-                .replace(/\s+/g, " ")
-                .trim();
+          function cleanFilename(name) {
+            return name
+              .replace(/\.[^/.]+$/, "")
+              .replace(/[-_+]+/g, " ")
+              .replace(/\s+/g, " ")
+              .trim();
+          }
+
+          function extractHtmlTitle(filePath, fallbackName) {
+            const raw = fs.readFileSync(filePath, "utf8");
+            const titleMatch = raw.match(/<title[^>]*>([^<]+)<\/title>/i);
+            if (titleMatch && titleMatch[1].trim()) return titleMatch[1].trim();
+            const headingMatch = raw.match(/<h[1-3][^>]*>([\s\S]*?)<\/h[1-3]>/i);
+            if (headingMatch) {
+              const clean = headingMatch[1].replace(/<[^>]+>/g, "").trim();
+              if (clean) return clean;
             }
+            return cleanFilename(fallbackName);
+          }
 
-            function extractHtmlTitle(filePath, fallbackName) {
-              const raw = fs.readFileSync(filePath, "utf8");
-              const titleMatch = raw.match(/<title[^>]*>([^<]+)<\/title>/i);
-              if (titleMatch && titleMatch[1].trim()) return titleMatch[1].trim();
-              const headingMatch = raw.match(/<h[1-3][^>]*>([\s\S]*?)<\/h[1-3]>/i);
-              if (headingMatch) {
-                const clean = headingMatch[1].replace(/<[^>]+>/g, "").trim();
-                if (clean) return clean;
-              }
-              return cleanFilename(fallbackName);
-            }
+          function extractPdfInfo(filePath, fallbackName) {
+            let metaTitle = "";
+            let firstPageLines = [];
 
-            function extractPdfInfo(filePath, fallbackName) {
-              let metaTitle = "";
-              let firstPageLines = [];
-
-              try {
-                const info = execFileSync("pdfinfo", [filePath], {
-                  encoding: "utf8",
-                  stdio: ["ignore", "pipe", "ignore"]
-                });
-                const match = info.match(/^Title:\s*(.+)$/m);
-                if (match) {
-                  const candidate = match[1].trim();
-                  if (
-                    candidate &&
-                    candidate.length > 2 &&
-                    !/^(Microsoft Word|untitled|document|scan|http|www\.|\.pdf)/i.test(candidate) &&
-                    !candidate.endsWith(".pdf") &&
-                    !candidate.endsWith(".docx")
-                  ) {
-                    metaTitle = candidate;
-                  }
-                }
-              } catch (_) {}
-
-              try {
-                const page1 = execFileSync("pdftotext", ["-f", "1", "-l", "1", filePath, "-"], {
-                  encoding: "utf8",
-                  stdio: ["ignore", "pipe", "ignore"]
-                });
-                firstPageLines = page1
-                  .split(/\r?\n/)
-                  .map(l => l.replace(/\s+/g, " ").trim())
-                  .filter(l => l.length > 3 && !/^\d+$/.test(l) && !/^https?:\/\//i.test(l));
-              } catch (_) {}
-
-              const titlePageHeading = firstPageLines.slice(0, 2).join(" — ").slice(0, 140);
-              const title = metaTitle || titlePageHeading || cleanFilename(fallbackName);
-              const excerpt = firstPageLines.slice(0, 6).join(" ").slice(0, 240);
-
-              return { title, excerpt };
-            }
-
-            function scanRoot(rootDir) {
-              if (!fs.existsSync(rootDir)) return {};
-              const result = {};
-              for (const sub of fs.readdirSync(rootDir, { withFileTypes: true })) {
-                if (!sub.isDirectory()) continue;
-                const subPath = path.join(rootDir, sub.name);
-                result[sub.name] = [];
-                for (const file of fs.readdirSync(subPath, { withFileTypes: true })) {
-                  if (!file.isFile()) continue;
-                  const fullPath = path.join(subPath, file.name);
-                  const relPath = `${rootDir}/${sub.name}/${file.name}`;
-                  const stat = fs.statSync(fullPath);
-                  const commitTime = getGitCommitTime(relPath);
-
-                  const cached = existingByPath.get(relPath);
-                  if (
-                    cached &&
-                    cached.size === stat.size &&
-                    cached.commitTime === commitTime
-                  ) {
-                    result[sub.name].push(cached);
-                    continue;
-                  }
-
-                  if (file.name.endsWith(".html")) {
-                    result[sub.name].push({
-                      name: file.name,
-                      title: extractHtmlTitle(fullPath, file.name),
-                      type: "html",
-                      path: relPath,
-                      size: stat.size,
-                      commitTime
-                    });
-                  } else if (file.name.toLowerCase().endsWith(".pdf")) {
-                    const pdfData = extractPdfInfo(fullPath, file.name);
-                    result[sub.name].push({
-                      name: file.name,
-                      title: pdfData.title,
-                      excerpt: pdfData.excerpt,
-                      type: "pdf",
-                      path: relPath,
-                      size: stat.size,
-                      commitTime
-                    });
-                  }
+            try {
+              const info = execFileSync("pdfinfo", [filePath], {
+                encoding: "utf8",
+                stdio: ["ignore", "pipe", "ignore"]
+              });
+              const match = info.match(/^Title:\s*(.+)$/m);
+              if (match) {
+                const candidate = match[1].trim();
+                if (
+                  candidate &&
+                  candidate.length > 2 &&
+                  !/^(Microsoft Word|untitled|document|scan|http|www\.|\.pdf)/i.test(candidate) &&
+                  !candidate.endsWith(".pdf") &&
+                  !candidate.endsWith(".docx")
+                ) {
+                  metaTitle = candidate;
                 }
               }
-              return result;
+            } catch (_) {}
+
+            try {
+              const page1 = execFileSync("pdftotext", ["-f", "1", "-l", "1", filePath, "-"], {
+                encoding: "utf8",
+                stdio: ["ignore", "pipe", "ignore"]
+              });
+              firstPageLines = page1
+                .split(/\r?\n/)
+                .map(l => l.replace(/\s+/g, " ").trim())
+                .filter(l => l.length > 3 && !/^\d+$/.test(l) && !/^https?:\/\//i.test(l));
+            } catch (_) {}
+
+            const titlePageHeading = firstPageLines.slice(0, 2).join(" — ").slice(0, 140);
+            const title = metaTitle || titlePageHeading || cleanFilename(fallbackName);
+            const excerpt = firstPageLines.slice(0, 6).join(" ").slice(0, 240);
+
+            return { title, excerpt };
+          }
+
+          function scanRoot(rootDir) {
+            if (!fs.existsSync(rootDir)) return {};
+            const result = {};
+            for (const sub of fs.readdirSync(rootDir, { withFileTypes: true })) {
+              if (!sub.isDirectory()) continue;
+              const subPath = path.join(rootDir, sub.name);
+              result[sub.name] = [];
+              for (const file of fs.readdirSync(subPath, { withFileTypes: true })) {
+                if (!file.isFile()) continue;
+                const fullPath = path.join(subPath, file.name);
+                const relPath = `${rootDir}/${sub.name}/${file.name}`;
+                const stat = fs.statSync(fullPath);
+                const commitTime = getGitCommitTime(relPath);
+
+                const cached = existingByPath.get(relPath);
+                if (
+                  cached &&
+                  cached.size === stat.size &&
+                  cached.commitTime === commitTime
+                ) {
+                  result[sub.name].push(cached);
+                  continue;
+                }
+
+                if (file.name.endsWith(".html")) {
+                  result[sub.name].push({
+                    name: file.name,
+                    title: extractHtmlTitle(fullPath, file.name),
+                    type: "html",
+                    path: relPath,
+                    size: stat.size,
+                    commitTime
+                  });
+                } else if (file.name.toLowerCase().endsWith(".pdf")) {
+                  const pdfData = extractPdfInfo(fullPath, file.name);
+                  result[sub.name].push({
+                    name: file.name,
+                    title: pdfData.title,
+                    excerpt: pdfData.excerpt,
+                    type: "pdf",
+                    path: relPath,
+                    size: stat.size,
+                    commitTime
+                  });
+                }
+              }
             }
+            return result;
+          }
 
-            const indexData = {
-              Archive: scanRoot("Archive"),
-              library: scanRoot("library")
-            };
+          const indexData = {
+            Archive: scanRoot("Archive"),
+            library: scanRoot("library")
+          };
 
-            fs.writeFileSync("index.js", "window.SITE_INDEX = " + JSON.stringify(indexData, null, 2) + ";\n");
-          '
+          fs.writeFileSync("index.js", "window.SITE_INDEX = " + JSON.stringify(indexData, null, 2) + ";\n");
+          EOF
+          node /tmp/generate-index.js
 
       - name: Format new titles with LLM
         if: env.GEMINI_API_KEY != ''
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          node -e '
-            const fs = require("fs");
-            const vm = require("vm");
+          cat << 'EOF' > /tmp/format-titles.js
+          const fs = require("fs");
+          const vm = require("vm");
 
-            const API_KEY = process.env.GEMINI_API_KEY;
-            const code = fs.readFileSync("index.js", "utf8");
-            const sandbox = { window: {} };
-            vm.runInNewContext(code, sandbox);
-            const indexData = sandbox.window.SITE_INDEX;
+          const API_KEY = process.env.GEMINI_API_KEY;
+          const code = fs.readFileSync("index.js", "utf8");
+          const sandbox = { window: {} };
+          vm.runInNewContext(code, sandbox);
+          const indexData = sandbox.window.SITE_INDEX;
 
-            const refs = [];
-            for (const rootKey of Object.keys(indexData)) {
-              const rootVal = indexData[rootKey];
-              if (!rootVal || typeof rootVal !== "object") continue;
-              for (const subKey of Object.keys(rootVal)) {
-                const list = rootVal[subKey];
-                if (!Array.isArray(list)) continue;
-                for (const item of list) {
-                  if (item && typeof item.path === "string" && !item.llmTitled) {
-                    refs.push(item);
-                  }
+          const refs = [];
+          for (const rootKey of Object.keys(indexData)) {
+            const rootVal = indexData[rootKey];
+            if (!rootVal || typeof rootVal !== "object") continue;
+            for (const subKey of Object.keys(rootVal)) {
+              const list = rootVal[subKey];
+              if (!Array.isArray(list)) continue;
+              for (const item of list) {
+                if (item && typeof item.path === "string" && !item.llmTitled) {
+                  refs.push(item);
                 }
               }
             }
+          }
 
-            if (refs.length === 0) {
-              console.log("No untitled items to process.");
-              process.exit(0);
-            }
+          if (refs.length === 0) {
+            console.log("No untitled items to process.");
+            process.exit(0);
+          }
 
-            const SYSTEM_PROMPT = `You clean document titles for a personal political/historical archive index.
-For each item, return a concise, descriptive title using its path, name, current title, and page-1 excerpt.
-Rules:
-- Format books/essays as "Title — Author (Year)" when author/year are evident; otherwise "Title — Author" or a clear descriptive title.
-- For numbered/hash/ambiguous files (like "02.pdf", "mpdf.pdf", or long hashes), use the excerpt and folder context to give a meaningful title.
-- If excerpt is empty and the filename is cryptic/scanned, use "[Folder] — Cleaned Name (No Text)".
-- Never invent facts not supported by the item\x27s path, name, title, or excerpt.`;
+          const SYSTEM_PROMPT = `You clean document titles for a personal political/historical archive index.
+          For each item, return a concise, descriptive title using its path, name, current title, and page-1 excerpt.
+          Rules:
+          - Format books/essays as "Title — Author (Year)" when author/year are evident; otherwise "Title — Author" or a clear descriptive title.
+          - For numbered/hash/ambiguous files (like "02.pdf", "mpdf.pdf", or long hashes), use the excerpt and folder context to give a meaningful title.
+          - If excerpt is empty and the filename is cryptic/scanned, use "[Folder] — Cleaned Name (No Text)".
+          - Never invent facts not supported by the item's path, name, title, or excerpt.`;
 
-            async function cleanBatch(batch) {
-              const payload = batch.map((item, i) => ({
-                id: i,
-                path: item.path,
-                name: item.name,
-                currentTitle: item.title || "",
-                excerpt: item.excerpt || ""
-              }));
+          async function cleanBatch(batch) {
+            const payload = batch.map((item, i) => ({
+              id: i,
+              path: item.path,
+              name: item.name,
+              currentTitle: item.title || "",
+              excerpt: item.excerpt || ""
+            }));
 
-              const res = await fetch(
-                `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${API_KEY}`,
-                {
-                  method: "POST",
-                  headers: { "Content-Type": "application/json" },
-                  body: JSON.stringify({
-                    systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-                    contents: [{ role: "user", parts: [{ text: JSON.stringify(payload) }] }],
-                    generationConfig: {
-                      responseMimeType: "application/json",
-                      responseSchema: {
-                        type: "ARRAY",
-                        items: {
-                          type: "OBJECT",
-                          properties: {
-                            id: { type: "INTEGER" },
-                            title: { type: "STRING" }
-                          },
-                          required: ["id", "title"]
-                        }
+            const res = await fetch(
+              `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${API_KEY}`,
+              {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+                  contents: [{ role: "user", parts: [{ text: JSON.stringify(payload) }] }],
+                  generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                      type: "ARRAY",
+                      items: {
+                        type: "OBJECT",
+                        properties: {
+                          id: { type: "INTEGER" },
+                          title: { type: "STRING" }
+                        },
+                        required: ["id", "title"]
                       }
                     }
-                  })
-                }
-              );
+                  }
+                })
+              }
+            );
 
-              if (!res.ok) throw new Error(`API error ${res.status}: ${await res.text()}`);
-              const data = await res.json();
-              return JSON.parse(data.candidates?.[0]?.content?.parts?.[0]?.text || "[]");
-            }
+            if (!res.ok) throw new Error(`API error ${res.status}: ${await res.text()}`);
+            const data = await res.json();
+            return JSON.parse(data.candidates?.[0]?.content?.parts?.[0]?.text || "[]");
+          }
 
-            (async () => {
-              try {
-                const BATCH_SIZE = 25;
-                for (let i = 0; i < refs.length; i += BATCH_SIZE) {
-                  const batch = refs.slice(i, i + BATCH_SIZE);
-                  console.log(`Formatting ${i + 1}-${Math.min(i + batch.length, refs.length)} of ${refs.length}...`);
-                  const cleaned = await cleanBatch(batch);
+          (async () => {
+            try {
+              const BATCH_SIZE = 25;
+              for (let i = 0; i < refs.length; i += BATCH_SIZE) {
+                const batch = refs.slice(i, i + BATCH_SIZE);
+                console.log(`Formatting ${i + 1}-${Math.min(i + batch.length, refs.length)} of ${refs.length}...`);
+                const cleaned = await cleanBatch(batch);
 
-                  for (const row of cleaned) {
-                    const target = batch[row.id];
-                    if (target && typeof row.title === "string" && row.title.trim()) {
-                      target.title = row.title.trim();
-                      target.llmTitled = true;
-                    }
+                for (const row of cleaned) {
+                  const target = batch[row.id];
+                  if (target && typeof row.title === "string" && row.title.trim()) {
+                    target.title = row.title.trim();
+                    target.llmTitled = true;
                   }
                 }
-
-                fs.writeFileSync(
-                  "index.js",
-                  "window.SITE_INDEX = " + JSON.stringify(indexData, null, 2) + ";\n"
-                );
-              } catch (err) {
-                console.warn("LLM title formatting skipped due to error:", err.message);
               }
-            })();
-          '
-          
+
+              fs.writeFileSync(
+                "index.js",
+                "window.SITE_INDEX = " + JSON.stringify(indexData, null, 2) + ";\n"
+              );
+            } catch (err) {
+              console.warn("LLM title formatting skipped due to error:", err.message);
+            }
+          })();
+          EOF
+          node /tmp/format-titles.js
+
       - name: Commit index.js
         run: |
           git config user.name "github-actions[bot]"
