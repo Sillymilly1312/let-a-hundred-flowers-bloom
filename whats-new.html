@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What's New - Materialist Analysis &amp; Marxist Text Archive</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="layout.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <div class="main-column">
+      <div id="shared-header"></div>
+
+      <div class="section-bar">Repository Changelog</div>
+      <h2 class="article-title">What's New &amp; Recent Additions</h2>
+      <p>Latest entries added to the Library and Archive.</p>
+
+      <div class="divider">********************</div>
+
+      <div id="dynamic-whats-new"></div>
+    </div>
+
+    <div class="sidebar" id="shared-sidebar"></div>
+  </div>
+
+  <script>
+    const SECTION_LABELS = {
+      'Lenin': 'Vladimir Ilyich Lenin',
+      'Stalin': 'Joseph Stalin',
+      'Mao': 'Mao Zedong',
+      'Bordiga': 'Amadeo Bordiga',
+      'Marx-Engels': 'Karl Marx & Friedrich Engels',
+      'Juche': 'Juche & Korean Works',
+      'USU': 'USU Archive',
+      'Guerilla': 'Guerrilla Warfare & Strategy',
+      'theory': 'Theory & Analysis',
+      'short': 'Short Articles & Notes',
+      'countrydata': 'Country Data & Research'
+    };
+
+    const ROOT_SECTIONS = [
+      { key: 'library', heading: 'Library' },
+      { key: 'Archive', heading: 'Archive' }
+    ];
+
+    // Maximum number of entries to show under Library and under Archive
+    const ITEMS_PER_SECTION = 10;
+
+    function renderWhatsNew() {
+      const container = document.getElementById('dynamic-whats-new');
+      const siteIndex = window.SITE_INDEX;
+
+      if (!siteIndex) {
+        container.innerHTML = '<p style="color:#8B0000;">Index not loaded yet.</p>';
+        return;
+      }
+
+      container.innerHTML = '';
+
+      ROOT_SECTIONS.forEach(({ key, heading }) => {
+        const rootData = siteIndex[key];
+
+        const h3 = document.createElement('h3');
+        h3.className = 'archive-heading';
+        h3.textContent = heading;
+        container.appendChild(h3);
+
+        if (!rootData) {
+          const emptyMsg = document.createElement('p');
+          emptyMsg.style.color = '#777777';
+          emptyMsg.style.fontSize = '12px';
+          emptyMsg.textContent = '(No files uploaded yet)';
+          container.appendChild(emptyMsg);
+          return;
+        }
+
+        // Flatten all files across subfolders inside this root section
+        const sectionFiles = [];
+        Object.entries(rootData).forEach(([folderName, files]) => {
+          if (!Array.isArray(files)) return;
+          const displaySection = SECTION_LABELS[folderName] || folderName;
+          files.forEach(file => {
+            sectionFiles.push({ ...file, displaySection });
+          });
+        });
+
+        if (sectionFiles.length === 0) {
+          const emptyMsg = document.createElement('p');
+          emptyMsg.style.color = '#777777';
+          emptyMsg.style.fontSize = '12px';
+          emptyMsg.textContent = '(No files uploaded yet)';
+          container.appendChild(emptyMsg);
+          return;
+        }
+
+        const latestFiles = sectionFiles.slice().reverse().slice(0, ITEMS_PER_SECTION);
+
+        latestFiles.forEach(file => {
+          const p = document.createElement('p');
+          p.className = 'archive-entry';
+          p.textContent = '- ';
+
+          const a = document.createElement('a');
+          const displayTitle = file.title || file.name;
+          a.href = `reader.html?path=${encodeURIComponent(file.path)}&section=${encodeURIComponent(file.displaySection)}`;
+          a.textContent = displayTitle;
+          p.appendChild(a);
+
+          container.appendChild(p);
+        });
+      });
+    }
+
+    const idxScript = document.createElement('script');
+    idxScript.src = 'index.js?v=' + Date.now();
+    idxScript.onload = renderWhatsNew;
+    document.body.appendChild(idxScript);
+  </script>
+</body>
+</html>
