@@ -1,0 +1,23 @@
+name: Auto Unzip Uploaded Folder
+on:
+  push:
+    paths:
+      - '**.zip'
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract and delete zip
+        run: |
+          find . -name "*.zip" -exec sh -c 'unzip -o "$1" -d "$(dirname "$1")" && rm "$1"' _ {} \;
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@://github.com"
+          git add .
+          git commit -m "Extract uploaded folder" || exit 0
+          git push
+          
