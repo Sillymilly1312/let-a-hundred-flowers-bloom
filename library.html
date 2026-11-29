@@ -5,8 +5,8 @@
   <title>Library - Retro Web 1.0 Layout</title>
   <link rel="stylesheet" href="style.css">
   <script src="layout.js" defer></script>
-  <!-- Bypasses Neocities CSP using a standard script tag -->
-  <script src="https://jsdelivr.net"></script>
+  <!-- Relative path loads instantaneously on GitHub Pages -->
+  <script src="index.js"></script>
 </head>
 <body>
   <div class="container">
@@ -15,7 +15,7 @@
 
       <div class="section-bar">Reference Library</div>
       <h2 class="article-title">Collected Texts, Theory &amp; PDFs</h2>
-      <p>Full texts and PDFs hosted directly in the library repository.</p>
+      <p>Full texts and PDFs organized by author and topic.</p>
 
       <div class="divider">********************</div>
 
@@ -26,29 +26,27 @@
   </div>
 
   <script>
-    const TARGET_FOLDER = 'library'; // Change to 'Archive' on archive.html
+    const TARGET_FOLDER = 'library';
 
+    // Optional custom display names; any new author folder auto-formats dashes/underscores into spaces
     const SECTION_LABELS = {
       'Marx-Engels': 'Karl Marx & Friedrich Engels',
       'USU': 'USU',
-      'Guerilla': 'Guerrilla Warfare',
-      'theory': 'Theory',
-      'short': 'Short Articles',
-      'countrydata': 'Country Data'
+      'Guerilla': 'Guerrilla Warfare'
     };
 
-    function formatTitle(filename) {
-      return filename
+    function formatTitle(name) {
+      return name
         .replace(/\.[^/.]+$/, '')
         .replace(/[-_]+/g, ' ')
         .replace(/\b\w/g, char => char.toUpperCase());
     }
 
     const container = document.getElementById('dynamic-library');
-    const data = window.SITE_MANIFEST && window.SITE_MANIFEST[TARGET_FOLDER];
+    const data = window.SITE_INDEX && window.SITE_INDEX[TARGET_FOLDER];
 
     if (!data) {
-      container.innerHTML = '<p style="color:#8B0000;">Manifest not loaded yet. Make sure GitHub Actions generated manifest.js.</p>';
+      container.innerHTML = '<p style="color:#8B0000;">Index not loaded yet. Make sure index.js is in your root folder.</p>';
     } else {
       Object.entries(data).forEach(([folderName, files]) => {
         const displaySection = SECTION_LABELS[folderName] || formatTitle(folderName);
@@ -82,5 +80,6 @@
       });
     }
   </script>
-</body>
+</
+  body>
 </html>
