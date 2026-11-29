@@ -26,8 +26,8 @@ function loadSharedLayout() {
       <div class="header">
         <div class="header-box">LOGO</div>
         <div>
-          <h1 class="site-title">Site Title Here</h1>
-          <p class="site-subtitle">Subtitle or Tagline</p>
+          <h1 class="site-title">Let 100 Flowers Bloom</h1>
+          <p class="site-subtitle">- a Compendium</p>
         </div>
       </div>
     `;
