@@ -210,7 +210,7 @@ window.SITE_INDEX = {
       },
       {
         "name": "RobinsonRaceAndClassArticle.pdf",
-        "title": "research-article2018 — RAC0010.1177/0306396818769016Race & ClassRobinson: The next economic crisis",
+        "title": "Race & Class The next economic crisis",
         "excerpt": "research-article2018 RAC0010.1177/0306396818769016Race & ClassRobinson: The next economic crisis SAGE Los Angeles, London, New Delhi,",
         "type": "pdf",
         "path": "Archive/countrydata/RobinsonRaceAndClassArticle.pdf",
