@@ -165,7 +165,7 @@ window.SITE_INDEX = {
       },
       {
         "name": "PoliticalEconomyTextbook-Rumyantsev-Progress-1983-OCR.pdf",
-        "title": "Political — Economy",
+        "title": "Political — Economy textbook",
         "excerpt": "Political Economy PROGRESS PUBLISHERS MOSCOW",
         "type": "pdf",
         "path": "Archive/countrydata/PoliticalEconomyTextbook-Rumyantsev-Progress-1983-OCR.pdf",
