@@ -48,7 +48,7 @@ window.SITE_INDEX = {
       },
       {
         "name": "B17-Fundamentals-of-Political-Economy-1st-Printing.pdf",
-        "title": "WORKERS OF ALL COUNTRIES, UNITE! — 全世界无产者，联合起来！",
+        "title": "fundemntals of political economy",
         "excerpt": "WORKERS OF ALL COUNTRIES, UNITE! 全世界无产者，联合起来！",
         "type": "pdf",
         "path": "Archive/countrydata/B17-Fundamentals-of-Political-Economy-1st-Printing.pdf",
