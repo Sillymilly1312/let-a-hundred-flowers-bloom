@@ -84,7 +84,7 @@ window.SITE_INDEX = {
       },
       {
         "name": "Chen2021_SSChinaSymposium.pdf",
-        "title": "WordPerfect Office Document",
+        "title": "The peoples Republic of China and historical materialism",
         "excerpt": "Historical Materialism and China Today A Symposium on David Laibman’s “China: In the Perspective of Historical Materialism” (S&S, April 2020) David Laibman’s article sparked unusual interest, resulting in this set of commentaries, all, as i",
         "type": "pdf",
         "path": "Archive/countrydata/Chen2021_SSChinaSymposium.pdf",
