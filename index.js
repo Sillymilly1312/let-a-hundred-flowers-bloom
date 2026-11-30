@@ -3,7 +3,7 @@ window.SITE_INDEX = {
     "countrydata": [
       {
         "name": "1977-17-cpk_anniversry.pdf",
-        "title": "Long live the 17th anniversary of the Communist Party of Kampuchea : speech",
+        "title": "17th anniversary of the Communist Party of Kampuchea (CPK)",
         "excerpt": "ieneral Library University of Wi 728 State Stree Madison, WI 53 LONG LIVE THE 17TH ANNIVERSARY OF THE",
         "type": "pdf",
         "path": "Archive/countrydata/1977-17-cpk_anniversry.pdf",
