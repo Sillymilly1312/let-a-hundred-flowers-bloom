@@ -21,7 +21,7 @@ window.SITE_INDEX = {
       },
       {
         "name": "240206-Plastic-Surgery-성형외과치료법-_ENG(1).pdf",
-        "title": "Subject:",
+        "title": "(DPRK) 2024 plastic surgery law",
         "excerpt": "Democratic People's Republic of Korea Plastic Surgery Treatment Law Adopted by Decree No. 1418 of the Standing Committee of the Supreme People's Assembly on November 23, Juche 105 (2016) Revised and supplemented by Decree No. 62 of the Stan",
         "type": "pdf",
         "path": "Archive/countrydata/240206-Plastic-Surgery-성형외과치료법-_ENG(1).pdf",
