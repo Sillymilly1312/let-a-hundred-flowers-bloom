@@ -30,7 +30,7 @@ window.SITE_INDEX = {
       },
       {
         "name": "240611-Residents-registration-law-공민등록법-_ENG.pdf",
-        "title": "Subject:",
+        "title": "(DPRK) 2024 Resident Registration law",
         "excerpt": "Democratic People's Republic of Korea Citizen Registration Law Adopted by Decision No. 102 of the Standing Committee of the Supreme People's Assembly on November 26, 1997 Amended by Decree No. 160 of the Standing Committee of the Supreme Pe",
         "type": "pdf",
         "path": "Archive/countrydata/240611-Residents-registration-law-공민등록법-_ENG.pdf",
