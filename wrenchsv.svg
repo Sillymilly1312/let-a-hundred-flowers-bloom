@@ -1,0 +1,25 @@
+<svg xmlns="http://w3.org" viewBox="0 0 1200 600" width="1200" height="600">
+  <!-- Soviet Red Field -->
+  <rect width="1200" height="600" fill="#CD0000"/>
+  
+  <!-- Hollow Gold Star -->
+  <polygon points="225,55 236,89 272,89 243,110 254,144 225,123 196,144 207,110 178,89 214,89" 
+           fill="none" stroke="#FFD700" stroke-width="6"/>
+
+  <!-- Crossed Hammer and Wrench Emblem -->
+  <g transform="translate(225, 225)">
+    <!-- Hammer (angled -45 deg) -->
+    <g transform="rotate(-45)">
+      <rect x="-8" y="-75" width="16" height="165" rx="3" fill="#FFD700"/>
+      <path d="M-32,-85 L22,-85 L36,-72 L36,-62 L-32,-62 Z" fill="#FFD700"/>
+    </g>
+
+    <!-- Wrench (angled +45 deg, with red border for crisp overlap) -->
+    <g transform="rotate(45)">
+      <path d="M-11,-55 L-11,65 A22,22 0 1,0 11,65 L11,-55 A28,28 0 0,0 24,-92 L12,-76 L-12,-76 L-24,-92 A28,28 0 0,0 -11,-55 Z" 
+            fill="#FFD700" stroke="#CD0000" stroke-width="5" stroke-linejoin="round"/>
+      <circle cx="0" cy="78" r="7" fill="#CD0000"/>
+    </g>
+  </g>
+</sv
+  g>
